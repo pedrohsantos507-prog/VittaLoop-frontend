@@ -1,0 +1,120 @@
+:host {
+  display: block;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #f4f1ff;
+}
+* {
+  box-sizing: border-box;
+}
+
+.status-organizacoes {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 600;
+}
+.subtitulo {
+  margin: 0 0 28px;
+  color: #a9a7c8;
+}
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 20px 0;
+  margin-bottom: 16px;
+  border-top: 1px solid #262a4d;
+  border-bottom: 1px solid #262a4d;
+}
+
+.resumo div {
+  display: flex;
+  flex-direction: column;
+}
+.numero {
+  font-size: 28px;
+  font-weight: 600;
+}
+.rotulo {
+  font-size: 13px;
+  color: #a9a7c8;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 44px 1fr 90px 100px;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 8px;
+  border-bottom: 1px solid #262a4d;
+  transition: background 0.2s;
+}
+
+.item:hover {
+  background: #171a36;
+}
+
+.inicial {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #2a2466;
+  color: #c4b5fd;
+  font-weight: 700;
+}
+
+.dados {
+  min-width: 0;
+}
+.trilho {
+  height: 5px;
+  margin-top: 8px;
+  border-radius: 5px;
+  background: #1d2042;
+  overflow: hidden;
+}
+.barra {
+  height: 100%;
+  border-radius: 5px;
+  background: #8b5cf6;
+}
+.quantidade {
+  font-size: 14px;
+  color: #a9a7c8;
+  text-align: right;
+}
+
+.selo {
+  justify-self: end;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.selo.aprovada {
+  background: #4ade8022;
+  color: #86efac;
+}
+.selo.pendente {
+  background: #fbbf2422;
+  color: #fcd34d;
+}
+.selo.recusada {
+  background: #f2708922;
+  color: #ff9aa8;
+}
+
+@media (max-width: 600px) {
+  .item {
+    grid-template-columns: 44px 1fr auto;
+  }
+  .quantidade {
+    display: none;
+  }
+}

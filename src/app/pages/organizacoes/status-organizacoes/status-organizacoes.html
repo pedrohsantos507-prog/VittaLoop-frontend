@@ -1,0 +1,20 @@
+<section class="pagina" style="padding: 24px; max-width: 850px; margin: auto">
+  <p role="status">{{ mensagem() }}</p>
+  <h1>Minhas organizações</h1>
+  @for (o of lista(); track o.id) {
+    <p>{{ o.nome }} — {{ o.status }}</p>
+  }
+  <p>
+    <a routerLink="/organizacoes/cadastro-estabelecimento">Cadastrar estabelecimento</a> ·
+    <a routerLink="/organizacoes/cadastro-instituicao">Cadastrar instituição</a> ·
+    <a routerLink="/confirmar-email">Confirmar e-mail</a>
+  </p>
+  <button (click)="ver()">Meus convites</button>
+  @for (c of convites(); track c.id) {
+    <p>
+      {{ c.cargo }} — Organização #{{ c.organizacaoId }}
+      <button (click)="aceitar(c.id)">Aceitar</button>
+    </p>
+  }
+  <button (click)="sair()">Sair e entrar novamente para atualizar vínculos</button>
+</section>

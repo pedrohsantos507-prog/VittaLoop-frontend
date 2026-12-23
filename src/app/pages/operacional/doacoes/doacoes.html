@@ -1,0 +1,39 @@
+<section class="pagina" style="padding: 24px; max-width: 850px; margin: auto">
+  <p role="status">{{ mensagem() }}</p>
+  <h1>Doações</h1>
+  @for (d of lista(); track d.id) {
+    <p>
+      #{{ d.id }} — {{ d.status }} — {{ d.prazoRetirada }}
+      @for (i of d.itens; track i.idsobra) {
+        <span>{{ i.nome }} ({{ i.quantidadeDoada }}) </span>
+      }
+    </p>
+    @if (d.status === 'ACEITA') {
+      <button (click)="mudar(d.id, 'RETIRADA')">Registrar retirada</button>
+    }
+    @if (d.status === 'ACEITA' || d.status === 'DISPONIVEL') {
+      <button (click)="mudar(d.id, 'CANCELADA')">Cancelar</button>
+    }
+  }
+  <button (click)="buscar()">Carregar sobras</button>
+  <form (ngSubmit)="criar()">
+    <select name="sobra" [(ngModel)]="dados.sobraId">
+      @for (s of sobras(); track s.id) {
+        <option [ngValue]="s.id">Sobra #{{ s.id }} — {{ s.quantidade }}</option>
+      }
+    </select>
+    <p>
+      Retirada
+      <input required type="datetime-local" name="retirada" [(ngModel)]="dados.prazoRetirada" />
+    </p>
+    <p>
+      Consumo
+      <input required type="datetime-local" name="consumo" [(ngModel)]="dados.prazoConsumo" />
+    </p>
+    <p>Armazenamento <input required name="armazenamento" [(ngModel)]="dados.armazenamento" /></p>
+    <label
+      ><input type="checkbox" name="apta" [(ngModel)]="dados.embalagemAdequada" /> Avaliei o
+      alimento como apto e a embalagem adequada</label
+    ><button>Publicar</button>
+  </form>
+</section>

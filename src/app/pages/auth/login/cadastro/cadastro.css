@@ -1,0 +1,157 @@
+:host {
+  display: block;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #f4f1ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.pagina-cadastro {
+  min-height: calc(100vh - 66px);
+  padding: 32px 20px;
+  background: radial-gradient(circle at 50% 0%, #2e2466 0%, #0f1226 60%);
+}
+
+.cadastro-card {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 32px;
+  border: 1px solid #3d3a75;
+  border-radius: 24px;
+  background: #1b1e40;
+  box-shadow: 0 20px 60px #00000066;
+  animation: surgir 0.6s ease backwards;
+}
+
+.titulo {
+  text-align: center;
+  margin-bottom: 24px;
+}
+h1 {
+  margin: 10px 0 6px;
+  font-size: 32px;
+}
+p {
+  margin: 0;
+  color: #b9b6dc;
+  line-height: 1.6;
+}
+.orbita {
+  transform-origin: 50px 50px;
+  animation: girar 18s linear infinite;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.inteiro {
+  grid-column: 1 / -1;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #3d3a75;
+  border-radius: 12px;
+  background: #13162e;
+  color: #f4f1ff;
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 4px #7c5ce044;
+}
+
+.termos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.termos input {
+  width: 18px;
+  height: 18px;
+  accent-color: #7c5ce0;
+  flex-shrink: 0;
+}
+.termos label {
+  font-weight: 400;
+}
+a {
+  color: #c4b5fd;
+}
+
+button {
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #7c5ce0;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px #7c5ce066;
+}
+.entrar {
+  margin-top: 20px;
+  text-align: center;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+  .campo {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,94 @@
+<section class="pagina">
+  <h1>Registro de produção</h1>
+
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
+    <label>
+      Alimento
+      <select formControlName="alimentoId">
+        <option [ngValue]="0">Selecione...</option>
+        @for (a of alimentos(); track a.id) {
+          <option [ngValue]="a.id">{{ a.nome }} ({{ a.unidadeMedida }})</option>
+        }
+      </select>
+    </label>
+    @if (form.controls.alimentoId.touched && form.controls.alimentoId.invalid) {
+      <small class="erro">Escolha um alimento.</small>
+    }
+
+    <label>
+      Quantidade produzida
+      <input type="number" step="0.01" formControlName="quantidade" />
+    </label>
+    @if (form.controls.quantidade.touched && form.controls.quantidade.invalid) {
+      <small class="erro">Informe uma quantidade maior que zero.</small>
+    }
+
+    <label>
+      Data
+      <input type="date" formControlName="data" />
+    </label>
+    @if (form.controls.data.touched && form.controls.data.invalid) {
+      <small class="erro">Informe a data.</small>
+    }
+
+    <div class="botoes">
+      <button type="submit">
+        {{ editandoId() === null ? 'Registrar' : 'Salvar alterações' }}
+      </button>
+      @if (editandoId() !== null) {
+        <button type="button" class="secundario" (click)="cancelarEdicao()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  @if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  }
+
+  <div class="filtros-lista">
+    <label
+      >Pesquisar registros
+      <input
+        type="search"
+        [value]="busca()"
+        (input)="busca.set($any($event.target).value)"
+        placeholder="Pesquisar..."
+      />
+    </label>
+    <p aria-live="polite">{{ filtrados().length }} de {{ registros().length }} registros</p>
+  </div>
+
+  @if (carregando()) {
+    <p>Carregando...</p>
+  } @else if (registros().length === 0) {
+    <p>Nenhum registro de produção.</p>
+  } @else if (filtrados().length === 0) {
+    <p>Nenhum resultado para os filtros selecionados.</p>
+  } @else {
+    <div class="tabela-responsiva">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Alimento</th>
+            <th>Quantidade</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of filtrados(); track r.id) {
+            <tr>
+              <td>{{ r.data }}</td>
+              <td>{{ nomeAlimento(r.alimentoId) }}</td>
+              <td>{{ r.quantidade }} {{ unidadeAlimento(r.alimentoId) }}</td>
+              <td>
+                <button type="button" (click)="editar(r)">Editar</button>
+                <button type="button" class="perigo" (click)="excluir(r)">Excluir</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

@@ -195,6 +195,16 @@ export const routes: Routes = [
     path: 'sobre',
     loadComponent: () => import('./pages/sobre/sobre').then((m) => m.SobreComponent),
   },
+  // Política de privacidade
+  {
+    path: 'privacidade',
+    loadComponent: () => import('./pages/privacidade/privacidade').then((m) => m.Privacidade),
+  },
+  // Termos de uso
+  {
+    path: 'termos',
+    loadComponent: () => import('./pages/termos/termos').then((m) => m.Termos),
+  },
   {
     path: 'recuperar-senha',
     loadComponent: () =>

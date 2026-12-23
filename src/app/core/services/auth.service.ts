@@ -70,16 +70,39 @@ export class AuthService {
       Math.min(exp - Date.now(), 2147483647),
     );
   }
+
   painel(): string {
-    if (this.usuarioAtual()?.isAdminGeral) return '/admin';
-    const c = this.contextoAtivo();
-    if (c?.status === 'APROVADA') {
-      if (c.perfil === 'GESTOR') return '/operacional/gestor';
-      if (c.perfil === 'FUNCIONARIO') return '/operacional';
-      if (c.perfil === 'REPRESENTANTE') return '/instituicao';
+    if (!this.autenticado()) {
+      return '/login';
     }
+
+    if (this.usuarioAtual()?.isAdminGeral) {
+      return '/admin';
+    }
+
+    const c = this.contextoAtivo();
+
+    if (!c || c.status !== 'APROVADA') {
+      return '/status-organizacoes';
+    }
+
+    if (c.tipo === 'ESTABELECIMENTO') {
+      if (c.perfil === 'GESTOR') {
+        return '/operacional/gestor';
+      }
+
+      if (c.perfil === 'FUNCIONARIO') {
+        return '/operacional';
+      }
+    }
+
+    if (c.tipo === 'INSTITUICAO' && c.perfil === 'REPRESENTANTE') {
+      return '/instituicao';
+    }
+
     return '/status-organizacoes';
   }
+
   login(email: string, senha: string): Observable<UsuarioLogado> {
     return this.http
       .post<UsuarioLogado & { token: string }>(`${API_URL}/auth/login`, { email, senha })
@@ -115,35 +138,42 @@ export class AuthService {
   }
 
   selecionarContexto(vinculo: VinculoOrganizacao): void {
+    if (!this.autenticado()) {
+      this.logout();
+      return;
+    }
+
     if (vinculo.status !== 'APROVADA') {
       this.contextoAtivo.set(vinculo);
       this.persistir();
-      this.router.navigate(['/organizacoes/status']);
+      this.router.navigate(['/status-organizacoes']);
       return;
     }
 
     const usuarioId = this.usuarioAtual()?.id;
+
     this.http
       .post<{ token: string }>(`${API_URL}/auth/contexto`, { organizacaoId: vinculo.organizacaoId })
       .subscribe({
         next: (r) => {
-          if (this.usuarioAtual()?.id !== usuarioId || !this.autenticado()) return;
+          if (this.usuarioAtual()?.id !== usuarioId || !this.autenticado()) {
+            return;
+          }
+
           this.token.set(r.token);
           this.contextoAtivo.set(vinculo);
           this.persistir();
-          this.router.navigate([
-            vinculo.perfil === 'GESTOR'
-              ? '/operacional/gestor'
-              : vinculo.perfil === 'FUNCIONARIO'
-                ? '/operacional'
-                : '/instituicao',
-          ]);
+
+          this.router.navigateByUrl(this.painel());
         },
         error: () => {
-          if (this.usuarioAtual()?.id === usuarioId) this.logout();
+          if (this.usuarioAtual()?.id === usuarioId) {
+            this.logout();
+          }
         },
       });
   }
+
   cadastrarConta(dados: {
     nome: string;
     email: string;

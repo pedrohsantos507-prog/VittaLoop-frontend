@@ -30,9 +30,7 @@ import { AuthService } from '../../core/services/auth.service';
       }
     </article>
     <article>
-      <h2>Segurança</h2>
-      <p>A sessão permanece nesta aba até sair ou o token expirar.</p>
-      <p>A edição de dados pessoais e a alteração de senha dependem de endpoints do backend.</p>
+      <h2>Sessão</h2>
       <button (click)="auth.logout()">Sair da conta</button>
     </article>
   </section>`,

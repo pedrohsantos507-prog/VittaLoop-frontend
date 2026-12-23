@@ -1,5 +1,5 @@
 import { sessionGuard, guestGuard, adminGuard, institutionGuard } from './core/session.guard';
-import { operacionalGuard } from './core/operacional.guard';
+import { operacionalGuard, gestorGuard, funcionarioGuard } from './core/operacional.guard';
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
@@ -8,12 +8,7 @@ export const routes: Routes = [
     canActivate: [sessionGuard],
     loadComponent: () => import('./pages/conta/conta').then((m) => m.Conta),
   },
-  {
-    path: 'operacional/doacoes',
-    canActivate: [operacionalGuard],
-    loadComponent: () => import('./pages/operacional/doacoes/doacoes').then((m) => m.Doacoes),
-  },
-
+  
   // Página inicial
   {
     path: 'home',
@@ -106,22 +101,19 @@ export const routes: Routes = [
 
   // Painel do funcionário (tela inicial do funcionário)
   {
-    path: 'operacional',
-    canActivate: [operacionalGuard],
+    path: 'operacional/funcionarios',
+    canActivate: [gestorGuard],
     loadComponent: () =>
-      import('./pages/operacional/painel-funcionario/painel-funcionario').then(
-        (m) => m.PainelFuncionario,
-      ),
+      import('./pages/operacional/funcionarios/funcionarios').then((m) => m.Funcionarios),
   },
 
   // Painel do gestor (tela inicial do gestor)
   {
     path: 'operacional/gestor',
-    canActivate: [operacionalGuard],
+    canActivate: [gestorGuard],
     loadComponent: () =>
       import('./pages/operacional/painel-gestor/painel-gestor').then((m) => m.PainelGestor),
   },
-
   // Categorias
   {
     path: 'operacional/categorias',
@@ -165,25 +157,33 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/operacional/descartes/descartes').then((m) => m.Descartes),
   },
 
-  // Funcionários
+  //Doaçõaes
   {
-    path: 'operacional/funcionarios',
-    canActivate: [operacionalGuard],
-    loadComponent: () =>
-      import('./pages/operacional/funcionarios/funcionarios').then((m) => m.Funcionarios),
+    path: 'operacional/doacoes',
+    canActivate: [gestorGuard],
+    loadComponent: () => import('./pages/operacional/doacoes/doacoes').then((m) => m.Doacoes),
   },
+
+  // Funcionários
+ {
+  path: 'operacional',
+  canActivate: [funcionarioGuard],
+  loadComponent: () =>
+    import('./pages/operacional/painel-funcionario/painel-funcionario')
+      .then((m) => m.PainelFuncionario),
+},
 
   // Convites
   {
     path: 'operacional/convites',
-    canActivate: [operacionalGuard],
+    canActivate: [gestorGuard],
     loadComponent: () => import('./pages/operacional/convites/convites').then((m) => m.Convites),
   },
 
   // Configurações do estabelecimento
   {
     path: 'operacional/configuracoes',
-    canActivate: [operacionalGuard],
+    canActivate: [gestorGuard],
     loadComponent: () =>
       import('./pages/operacional/configuracoes/configuracoes').then((m) => m.Configuracoes),
   },

@@ -1,120 +1,448 @@
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
 :host {
   display: block;
   font-family: 'Segoe UI', Arial, sans-serif;
   color: #f4f1ff;
 }
+
 * {
   box-sizing: border-box;
 }
 
-.status-organizacoes {
-  max-width: 1040px;
+.pagina-organizacoes {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 24px;
+  padding: 40px 28px;
 }
-h1 {
-  margin: 0 0 4px;
-  font-size: 28px;
-  font-weight: 600;
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.cabecalho-organizacoes {
+  margin-bottom: 32px;
 }
+
 .subtitulo {
-  margin: 0 0 28px;
-  color: #a9a7c8;
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
 
-.resumo {
+.cabecalho-organizacoes h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.cabecalho-organizacoes p {
+  color: #a5a8be;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* =========================================
+   MENSAGENS DO SISTEMA
+========================================= */
+
+.mensagem {
+  padding: 16px;
+  margin-bottom: 24px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 12px;
+  color: #c4b5fd;
+}
+
+/* =========================================
+   INDICADORES
+========================================= */
+
+.indicadores {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 20px 0;
-  margin-bottom: 16px;
-  border-top: 1px solid #262a4d;
-  border-bottom: 1px solid #262a4d;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 36px;
 }
 
-.resumo div {
+.indicador {
   display: flex;
   flex-direction: column;
-}
-.numero {
-  font-size: 28px;
-  font-weight: 600;
-}
-.rotulo {
-  font-size: 13px;
-  color: #a9a7c8;
+  gap: 12px;
+  padding: 24px;
+  background: linear-gradient(135deg, #211d3d, #191e36);
+  border: 1px solid #37304f;
+  border-radius: 16px;
 }
 
-.item {
-  display: grid;
-  grid-template-columns: 44px 1fr 90px 100px;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 8px;
-  border-bottom: 1px solid #262a4d;
-  transition: background 0.2s;
+.indicador span {
+  color: #b3afc8;
+  font-size: 14px;
 }
 
-.item:hover {
-  background: #171a36;
-}
-
-.inicial {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #2a2466;
+.indicador strong {
   color: #c4b5fd;
+  font-size: 36px;
   font-weight: 700;
 }
 
-.dados {
+.indicador-aprovadas strong {
+  color: #4ade80;
+}
+
+.indicador-pendentes strong {
+  color: #facc15;
+}
+
+.indicador-rejeitadas strong {
+  color: #f87171;
+}
+
+/* =========================================
+   LISTA DE ORGANIZAÇÕES
+========================================= */
+
+.titulo-secao {
+  margin-bottom: 20px;
+}
+
+.titulo-secao h2,
+.painel-acoes h2,
+.painel-convites h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.lista-organizacoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.card-organizacao {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  min-height: 115px;
+  background: #191e36;
+  border: 1px solid #30354c;
+  border-radius: 16px;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card-organizacao:hover {
+  transform: translateY(-3px);
+  border-color: #8b5cf6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.icone-organizacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+
+  background: rgba(139, 92, 246, 0.15);
+  color: #b69af8;
+  border-radius: 14px;
+}
+
+.informacoes-organizacao {
   min-width: 0;
 }
-.trilho {
-  height: 5px;
-  margin-top: 8px;
-  border-radius: 5px;
-  background: #1d2042;
-  overflow: hidden;
-}
-.barra {
-  height: 100%;
-  border-radius: 5px;
-  background: #8b5cf6;
-}
-.quantidade {
-  font-size: 14px;
-  color: #a9a7c8;
-  text-align: right;
+
+.informacoes-organizacao h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
-.selo {
-  justify-self: end;
-  padding: 4px 12px;
+/* =========================================
+   STATUS DAS ORGANIZAÇÕES
+========================================= */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 6px 10px;
   border-radius: 20px;
-  font-size: 13px;
-}
-.selo.aprovada {
-  background: #4ade8022;
-  color: #86efac;
-}
-.selo.pendente {
-  background: #fbbf2422;
-  color: #fcd34d;
-}
-.selo.recusada {
-  background: #f2708922;
-  color: #ff9aa8;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+
+  color: #b3afc8;
+  background: rgba(179, 175, 200, 0.1);
 }
 
-@media (max-width: 600px) {
-  .item {
-    grid-template-columns: 44px 1fr auto;
+.status-ponto {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.status.aprovada {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.status.pendente {
+  color: #facc15;
+  background: rgba(234, 179, 8, 0.12);
+}
+
+.status.rejeitada {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* =========================================
+   ESTADO VAZIO
+========================================= */
+
+.estado-vazio {
+  grid-column: 1 / -1;
+  padding: 40px 20px;
+  margin-bottom: 20px;
+
+  text-align: center;
+
+  background: #191e36;
+  border: 1px dashed #45405d;
+  border-radius: 16px;
+}
+
+.estado-vazio h3 {
+  margin: 0 0 10px;
+}
+
+.estado-vazio p {
+  color: #a5a8be;
+  margin: 0;
+}
+
+/* =========================================
+   PAINEL DE AÇÕES
+========================================= */
+
+.painel-acoes,
+.painel-convites {
+  padding: 28px;
+  margin-bottom: 24px;
+
+  background: #191e36;
+  border: 1px solid #30354c;
+  border-radius: 16px;
+}
+
+.painel-acoes p {
+  color: #a5a8be;
+  font-size: 14px;
+  margin: 10px 0 24px;
+}
+
+.acoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 20px;
+  min-height: 44px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.botao-primario {
+  background: #7952c4;
+  color: #ffffff;
+}
+
+.botao-primario:hover {
+  background: #9066e2;
+}
+
+.botao-secundario {
+  background: #242943;
+  border-color: #3d3c59;
+  color: #d6c9ff;
+}
+
+.botao-secundario:hover {
+  background: #30264b;
+  border-color: #8b5cf6;
+}
+
+.botao-sair {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.25);
+  color: #f87171;
+}
+
+.botao-sair:hover {
+  background: rgba(239, 68, 68, 0.18);
+}
+
+.botao:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   CONVITES
+========================================= */
+
+.card-convite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 16px;
+  padding: 20px;
+  margin-top: 18px;
+
+  background: #222740;
+  border: 1px solid #353a53;
+  border-radius: 12px;
+}
+
+.card-convite h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.card-convite p {
+  color: #a5a8be;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.rodape-organizacoes {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+}
+
+/* =========================================
+   RESPONSIVIDADE - TABLETS
+========================================= */
+
+@media (max-width: 1000px) {
+  .indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .quantidade {
-    display: none;
+}
+
+/* =========================================
+   RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 768px) {
+  .pagina-organizacoes {
+    padding: 24px 16px;
+  }
+
+  .cabecalho-organizacoes h1 {
+    font-size: 26px;
+  }
+
+  .indicadores {
+    gap: 12px;
+  }
+
+  .indicador {
+    padding: 18px;
+  }
+
+  .indicador strong {
+    font-size: 28px;
+  }
+
+  .lista-organizacoes {
+    grid-template-columns: 1fr;
+  }
+
+  .card-organizacao {
+    padding: 18px;
+  }
+
+  .acoes {
+    grid-template-columns: 1fr;
+  }
+
+  .painel-acoes,
+  .painel-convites {
+    padding: 20px;
+  }
+
+  .rodape-organizacoes .botao {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .card-organizacao,
+  .botao {
+    transition: none;
+  }
+
+  .card-organizacao:hover {
+    transform: none;
   }
 }

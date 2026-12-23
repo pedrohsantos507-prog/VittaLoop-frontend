@@ -145,3 +145,20 @@ td .perigo {
   border-color: #f2708966;
   color: #ff9aa8;
 }
+/* Caixa "Funcionário ativo" */
+.formulario .marcar {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.marcar input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  accent-color: #7c5ce0;
+  cursor: pointer;
+}

@@ -1,39 +1,63 @@
-<section class="pagina" style="padding: 24px; max-width: 850px; margin: auto">
-  <p role="status">{{ mensagem() }}</p>
+<section class="pagina">
   <h1>Doações</h1>
-  @for (d of lista(); track d.id) {
-    <p>
-      #{{ d.id }} — {{ d.status }} — {{ d.prazoRetirada }}
-      @for (i of d.itens; track i.idsobra) {
-        <span>{{ i.nome }} ({{ i.quantidadeDoada }}) </span>
-      }
-    </p>
-    @if (d.status === 'ACEITA') {
-      <button (click)="mudar(d.id, 'RETIRADA')">Registrar retirada</button>
+  <p role="status">{{ mensagem() }}</p>
+
+  <div class="lista">
+    @for (d of lista(); track d.id) {
+      <article class="doacao">
+        <div class="topo">
+          <strong>Doação #{{ d.id }}</strong>
+          <span class="situacao" [attr.data-status]="d.status">{{ d.status }}</span>
+        </div>
+
+        @for (i of d.itens; track i.idsobra) {
+          <p class="item">{{ i.nome }} ({{ i.quantidadeDoada }})</p>
+        }
+        <p>Retirada até {{ d.prazoRetirada | date: 'dd/MM/yyyy HH:mm' }}</p>
+
+        <div class="acoes">
+          @if (d.status === 'ACEITA') {
+            <button (click)="mudar(d.id, 'RETIRADA')">Registrar retirada</button>
+          }
+          @if (d.status === 'ACEITA' || d.status === 'DISPONIVEL') {
+            <button class="cancelar" (click)="mudar(d.id, 'CANCELADA')">Cancelar</button>
+          }
+        </div>
+      </article>
+    } @empty {
+      <p>Nenhuma doação cadastrada.</p>
     }
-    @if (d.status === 'ACEITA' || d.status === 'DISPONIVEL') {
-      <button (click)="mudar(d.id, 'CANCELADA')">Cancelar</button>
-    }
-  }
+  </div>
+
+  <h2>Nova doação</h2>
   <button (click)="buscar()">Carregar sobras</button>
+
   <form (ngSubmit)="criar()">
-    <select name="sobra" [(ngModel)]="dados.sobraId">
-      @for (s of sobras(); track s.id) {
-        <option [ngValue]="s.id">Sobra #{{ s.id }} — {{ s.quantidade }}</option>
-      }
-    </select>
-    <p>
+    <p class="campo inteiro">
+      Sobra
+      <select name="sobra" [(ngModel)]="dados.sobraId">
+        <option [ngValue]="0">Selecione uma sobra</option>
+        @for (s of sobras(); track s.id) {
+          <option [ngValue]="s.id">Sobra #{{ s.id }} — {{ s.quantidade }}</option>
+        }
+      </select>
+    </p>
+    <p class="campo">
       Retirada
       <input required type="datetime-local" name="retirada" [(ngModel)]="dados.prazoRetirada" />
     </p>
-    <p>
+    <p class="campo">
       Consumo
       <input required type="datetime-local" name="consumo" [(ngModel)]="dados.prazoConsumo" />
     </p>
-    <p>Armazenamento <input required name="armazenamento" [(ngModel)]="dados.armazenamento" /></p>
-    <label
-      ><input type="checkbox" name="apta" [(ngModel)]="dados.embalagemAdequada" /> Avaliei o
-      alimento como apto e a embalagem adequada</label
-    ><button>Publicar</button>
+    <p class="campo inteiro">
+      Armazenamento
+      <input required name="armazenamento" [(ngModel)]="dados.armazenamento" />
+    </p>
+    <label>
+      <input type="checkbox" name="apta" [(ngModel)]="dados.embalagemAdequada" />
+      Avaliei o alimento como apto e a embalagem adequada
+    </label>
+    <button>Publicar</button>
   </form>
 </section>

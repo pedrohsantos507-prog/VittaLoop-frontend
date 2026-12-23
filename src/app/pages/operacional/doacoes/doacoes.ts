@@ -3,9 +3,10 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { API_URL } from '../../../core/api.config';
+import { DatePipe } from '@angular/common';
 @Component({
   selector: 'app-doacoes',
-  imports: [FormsModule],
+  imports: [FormsModule, DatePipe],
   templateUrl: './doacoes.html',
   styleUrl: './doacoes.css',
 })

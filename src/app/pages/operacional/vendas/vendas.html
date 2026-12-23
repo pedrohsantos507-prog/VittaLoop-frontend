@@ -51,9 +51,10 @@
 </div>
 <section class="pagina">
   <h2>Registrar venda</h2>
-  <form [formGroup]="form" (ngSubmit)="salvar()">
-    <label
-      >Lote de produção
+
+  <form class="formulario" [formGroup]="form" (ngSubmit)="salvar()">
+    <label>
+      Lote de produção
       <select formControlName="producaoId">
         <option [ngValue]="0">Selecione</option>
         @for (l of lotes(); track l.id) {
@@ -61,22 +62,60 @@
             #{{ l.id }} — {{ nomeAlimento(l.alimentoId) }} — {{ l.data }}
           </option>
         }
-      </select></label
-    ><label
-      >Alimento<select formControlName="alimentoId">
+      </select>
+    </label>
+    <label>
+      Alimento
+      <select formControlName="alimentoId">
+        <option [ngValue]="0">Selecione</option>
         @for (a of alimentos(); track a.id) {
           <option [ngValue]="a.id">{{ a.nome }}</option>
         }
-      </select></label
-    ><label>Quantidade<input type="number" formControlName="quantidade" /></label
-    ><label>Data<input type="date" formControlName="data" /></label
-    ><button type="submit">Salvar</button>
+      </select>
+    </label>
+    <label>Quantidade<input type="number" formControlName="quantidade" /></label>
+    <label>Data<input type="date" formControlName="data" /></label>
+
+    <div class="botoes">
+      <button type="submit">{{ editandoId() === null ? 'Registrar' : 'Salvar alteração' }}</button>
+      @if (editandoId() !== null) {
+        <button type="button" class="secundario" (click)="cancelarEdicao()">Cancelar</button>
+      }
+      <strong>Total: {{ moeda.format(valorCalculado()) }}</strong>
+    </div>
   </form>
-  <p>{{ erro() }}</p>
-  @for (r of registros(); track r.id) {
-    <p>
-      {{ nomeAlimento(r.alimentoId) }} — {{ r.quantidade }} — {{ r.valorTotal }}
-      <button (click)="editar(r)">Editar</button><button (click)="excluir(r)">Excluir</button>
-    </p>
-  }
+
+  <p class="erro">{{ erro() }}</p>
+
+  <div class="tabela-responsiva">
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Alimento</th>
+          <th>Quantidade</th>
+          <th>Valor</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of registros(); track r.id) {
+          <tr>
+            <td>{{ r.data.split('-').reverse().join('/') }}</td>
+            <td>{{ nomeAlimento(r.alimentoId) }}</td>
+            <td>{{ numero.format(r.quantidade) }} {{ unidadeAlimento(r.alimentoId) }}</td>
+            <td>{{ moeda.format(r.valorTotal) }}</td>
+            <td>
+              <button type="button" (click)="editar(r)">Editar</button>
+              <button type="button" class="perigo" (click)="excluir(r)">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">Nenhuma venda registrada.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 </section>

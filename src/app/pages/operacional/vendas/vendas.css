@@ -191,3 +191,10 @@ td .perigo {
   width: 100%;
   background: #8b5cf6;
 }
+.resumo-mensal {
+  max-width: 992px;
+  margin: 24px auto;
+}
+.botoes {
+  align-items: center;
+}

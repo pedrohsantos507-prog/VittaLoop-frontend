@@ -1,0 +1,160 @@
+<header class="topo">
+  <a class="logo" routerLink="/home">
+    <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+      <path
+        d="M24 4 A20 20 0 1 1 6.7 14"
+        fill="none"
+        stroke="#a78bfa"
+        stroke-width="4"
+        stroke-linecap="round"
+      />
+      <path d="M9.2 9.7 L11 16.5 L2.4 11.5 Z" fill="#a78bfa" />
+      <path
+        d="M24 19c-3-3-11-2-11 6 0 6 5 12 8 12 1.5 0 2-1 3-1s1.5 1 3 1c3 0 8-6 8-12 0-8-8-9-11-6z"
+        fill="#f4f1ff"
+      />
+      <path d="M24 17c0-4 3-7 7-7 0 4-3 7-7 7z" fill="#c4b5fd" />
+    </svg>
+    <span>VittaLoop</span>
+  </a>
+
+  <nav class="menu-topo">
+    <a routerLink="/home">Home</a>
+    <a routerLink="/sobre">Sobre</a>
+    @if (auth.autenticado()) {
+      <a [routerLink]="auth.painel()">Meu painel</a>
+      <details class="conta">
+        <summary>{{ auth.usuarioAtual()?.nome }}</summary>
+        <div class="conta-opcoes">
+          <a routerLink="/configuracoes">Configurações</a>
+          <a routerLink="/status-organizacoes">Minhas organizações</a>
+          <button type="button" (click)="auth.logout()">Sair da conta</button>
+        </div>
+      </details>
+    } @else {
+      <a routerLink="/login">Login</a>
+      <a class="destaque" routerLink="/cadastro">Cadastro</a>
+    }
+  </nav>
+</header>
+
+<div class="corpo">
+  @if (auth.autenticado() && mostrarMenuLateral()) {
+    <aside class="lateral">
+      <!-- Administrador geral -->
+      @if (auth.usuarioAtual()?.isAdminGeral) {
+        <a class="item" routerLink="/admin" routerLinkActive="ativo"> Administração </a>
+      }
+
+      <!-- Representante -->
+      @if (
+        auth.contextoAtivo()?.status === 'APROVADA' &&
+        auth.contextoAtivo()?.tipo === 'INSTITUICAO' &&
+        auth.contextoAtivo()?.perfil === 'REPRESENTANTE'
+      ) {
+        <a class="item" routerLink="/instituicao" routerLinkActive="ativo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6" />
+          </svg>
+          Painel da instituição
+        </a>
+      }
+
+      <!-- Organizações da conta -->
+      <a class="item" routerLink="/status-organizacoes" routerLinkActive="ativo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 20v-8M12 20V4M19 20v-5" />
+        </svg>
+        Minhas organizações
+      </a>
+
+      <!-- Módulo operacional -->
+      @if (
+        auth.contextoAtivo()?.status === 'APROVADA' &&
+        auth.contextoAtivo()?.tipo === 'ESTABELECIMENTO' &&
+        (auth.contextoAtivo()?.perfil === 'GESTOR' ||
+          auth.contextoAtivo()?.perfil === 'FUNCIONARIO')
+      ) {
+        <details>
+          <summary class="item">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
+            </svg>
+            Módulo operacional
+          </summary>
+
+          <div class="submenu">
+            <!-- Painel correspondente ao perfil -->
+            <a
+              [routerLink]="auth.painel()"
+              routerLinkActive="ativo"
+              [routerLinkActiveOptions]="{ exact: true }"
+            >
+              @if (auth.contextoAtivo()?.perfil === 'GESTOR') {
+                Painel do gestor
+              } @else {
+                Painel do funcionário
+              }
+            </a>
+
+            <!-- Operações compartilhadas -->
+            <details>
+              <summary>Registrar</summary>
+
+              <div class="submenu">
+                <a routerLink="/operacional/producao" routerLinkActive="ativo"> Produção </a>
+
+                <a routerLink="/operacional/vendas" routerLinkActive="ativo"> Vendas </a>
+
+                <a routerLink="/operacional/sobras" routerLinkActive="ativo"> Sobras </a>
+
+                <a routerLink="/operacional/descartes" routerLinkActive="ativo"> Descartes </a>
+              </div>
+            </details>
+
+            <!-- Gerenciamento e consultas -->
+            <details>
+              <summary>
+                @if (auth.contextoAtivo()?.perfil === 'GESTOR') {
+                  Gerenciar
+                } @else {
+                  Consultar
+                }
+              </summary>
+
+              <div class="submenu">
+                <a routerLink="/operacional/alimentos" routerLinkActive="ativo"> Alimentos </a>
+
+                <a routerLink="/operacional/categorias" routerLinkActive="ativo"> Categorias </a>
+
+                <!-- Funções exclusivas do gestor -->
+                @if (auth.contextoAtivo()?.perfil === 'GESTOR') {
+                  <a routerLink="/operacional/funcionarios" routerLinkActive="ativo">
+                    Funcionários
+                  </a>
+
+                  <a routerLink="/operacional/convites" routerLinkActive="ativo"> Convites </a>
+
+                  <a routerLink="/operacional/configuracoes" routerLinkActive="ativo">
+                    Configurações do estabelecimento
+                  </a>
+
+                  <a routerLink="/operacional/doacoes" routerLinkActive="ativo"> Doações </a>
+                }
+              </div>
+            </details>
+          </div>
+        </details>
+      }
+
+      <!-- Configurações pessoais -->
+      <a class="item" routerLink="/configuracoes" routerLinkActive="ativo">
+        Configurações da conta
+      </a>
+    </aside>
+  }
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,86 @@
+<div class="pagina-selecao">
+  <main class="conteudo">
+    <!-- SAIR -->
+    <div class="barra-topo">
+      <a routerLink="/login" class="sair">Sair</a>
+    </div>
+
+    <!-- Introdução -->
+    <section class="introducao">
+      <span class="etiqueta">ÁREA DE ACESSO</span>
+
+      <h2>Selecione um estabelecimento</h2>
+
+      <p>
+        Escolha o estabelecimento que deseja acessar para continuar utilizando a plataforma
+        VittaLoop+.
+      </p>
+    </section>
+
+    <!-- Lista de estabelecimentos -->
+    <section class="estabelecimentos">
+      <div class="titulo-lista">
+        <h3>Seus estabelecimentos</h3>
+        <span>2 cadastrados</span>
+      </div>
+
+      <!-- Estabelecimento 1 -->
+      <div class="card-estabelecimento">
+        <div class="icone-estabelecimento">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9l2-5h14l2 5M3 9h18M5 9v11h14V9M9 20v-6h6v6" />
+          </svg>
+        </div>
+
+        <div class="informacoes">
+          <h3>Mercado Bom Preço</h3>
+          <p>Comércio de alimentos</p>
+          <span class="status ativo">Ativo</span>
+        </div>
+
+        <button type="button" class="botao-selecionar">Selecionar →</button>
+      </div>
+
+      <!-- Estabelecimento 2 -->
+      <div class="card-estabelecimento">
+        <div class="icone-estabelecimento">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19c3-4 6-6 9-8" />
+          </svg>
+        </div>
+
+        <div class="informacoes">
+          <h3>Hortifruti Vida Verde</h3>
+          <p>Frutas, verduras e legumes</p>
+          <span class="status ativo">Ativo</span>
+        </div>
+
+        <button type="button" class="botao-selecionar">Selecionar →</button>
+      </div>
+    </section>
+
+    <!-- Cadastrar novo estabelecimento -->
+    <section class="novo-estabelecimento">
+      <div class="novo-icone">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </div>
+
+      <div class="novo-texto">
+        <h3>Possui outro estabelecimento?</h3>
+        <p>Cadastre um novo estabelecimento na plataforma.</p>
+      </div>
+
+      <a routerLink="/cadastro-estabelecimento" class="botao-cadastrar">
+        Cadastrar estabelecimento
+      </a>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+      <p>VittaLoop+ © 2026 - Todos os direitos reservados.</p>
+      <p>Juntos por um futuro sem desperdício!</p>
+    </footer>
+  </main>
+</div>

@@ -1,0 +1,48 @@
+<section class="pagina">
+  <h1>Painel do funcionário</h1>
+
+  @if (auth.usuarioAtual(); as usuario) {
+    <p class="saudacao">
+      Olá, <strong>{{ usuario.nome }}</strong>
+      @if (auth.contextoAtivo(); as contexto) {
+        — {{ contexto.nomeOrganizacao }}
+      }
+    </p>
+  }
+
+  <h2>Registros de hoje</h2>
+
+  @if (carregando()) {
+    <p>Carregando...</p>
+  }
+
+  @if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  }
+
+  <div class="cartoes">
+    <a class="cartao" routerLink="/operacional/producao">
+      <span class="numero">{{ totalProducao() }}</span>
+      <span class="titulo">Produção</span>
+      <span class="acao">Registrar produção</span>
+    </a>
+
+    <a class="cartao" routerLink="/operacional/vendas">
+      <span class="numero">{{ totalVendas() }}</span>
+      <span class="titulo">Vendas</span>
+      <span class="acao">Registrar venda</span>
+    </a>
+
+    <a class="cartao" routerLink="/operacional/sobras">
+      <span class="numero">{{ totalSobras() }}</span>
+      <span class="titulo">Sobras</span>
+      <span class="acao">Registrar sobra</span>
+    </a>
+
+    <a class="cartao" routerLink="/operacional/descartes">
+      <span class="numero">{{ totalDescartes() }}</span>
+      <span class="titulo">Descartes</span>
+      <span class="acao">Registrar descarte</span>
+    </a>
+  </div>
+</section>

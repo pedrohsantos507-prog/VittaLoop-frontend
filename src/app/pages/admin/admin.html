@@ -1,0 +1,87 @@
+<section class="pagina">
+  <header class="cabecalho">
+    <span class="subtitulo">VittaLoop+ | ADMIN</span>
+    <h1>Administração</h1>
+    <p>Gerencie as organizações e os usuários da plataforma.</p>
+  </header>
+
+  @if (mensagem()) {
+    <p class="mensagem" role="status">
+      {{ mensagem() }}
+    </p>
+  }
+
+  <!-- Indicadores -->
+  <div class="indicadores">
+    <article class="indicador">
+      <span>Organizações</span>
+      <strong>{{ lista().length }}</strong>
+    </article>
+
+    <article class="indicador">
+      <span>Usuários cadastrados</span>
+      <strong>{{ usuarios().length }}</strong>
+    </article>
+  </div>
+
+  <!-- Gerenciamento de organizações -->
+  <section class="painel">
+    <div class="painel-cabecalho">
+      <h2>Organizações cadastradas</h2>
+
+      <button class="btn-primario" (click)="carregar()">Atualizar</button>
+    </div>
+
+    @for (o of lista(); track o.id) {
+      <article class="registro">
+        <div class="registro-cabecalho">
+          <h3>{{ o.nome }}</h3>
+
+          <span class="status" [attr.data-status]="o.status">
+            {{ o.status }}
+          </span>
+        </div>
+
+        <div class="acoes">
+          <button class="btn-sucesso" (click)="mudar(o.id, 'APROVADA')">Aprovar</button>
+
+          <button class="btn-perigo" (click)="mudar(o.id, 'REJEITADA')">Rejeitar</button>
+
+          <button class="btn-alerta" (click)="mudar(o.id, 'SUSPENSA')">Suspender</button>
+
+          <button class="btn-neutro" (click)="mudar(o.id, 'INATIVA')">Inativar</button>
+        </div>
+      </article>
+    } @empty {
+      <p class="vazio">Nenhuma organização disponível na lista.</p>
+    }
+  </section>
+
+  <!-- Gerenciamento de usuários -->
+  <section class="painel">
+    <div class="painel-cabecalho">
+      <h2>Gerenciamento de usuários</h2>
+
+      <button class="btn-primario" (click)="verUsuarios()">Atualizar usuários</button>
+    </div>
+
+    @for (u of usuarios(); track u.id) {
+      <article class="registro usuario">
+        <div class="usuario-info">
+          <h3>{{ u.nome }}</h3>
+          <p>{{ u.email }}</p>
+
+          <span class="status" [attr.data-status]="u.ativo ? 'ATIVO' : 'INATIVA'">
+            {{ u.ativo ? 'Ativo' : 'Inativo' }}
+          </span>
+        </div>
+
+        <button [class]="u.ativo ? 'btn-perigo' : 'btn-sucesso'" (click)="ativar(u.id, !u.ativo)">
+          {{ u.ativo ? 'Desativar' : 'Ativar' }}
+        </button>
+      </article>
+    } @empty {
+      <p class="vazio">Nenhum usuário disponível na lista.</p>
+    }
+  </section>
+</section>

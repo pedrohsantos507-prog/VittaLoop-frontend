@@ -1,0 +1,19 @@
+# Query: voltar para o
+# ContextLines: 1
+
+3 resultados - 3 arquivos
+
+reaproveita-frontend\src\app\pages\confirmar-email\confirmar-email.html:
+  66        <a href="/login" class="link-voltar">
+  67:         ← Voltar para o login
+  68        </a>
+
+reaproveita-frontend\src\app\pages\home\home.html:
+  7      <a href="/" class="botao-voltar">
+  8:       ← Voltar para o início
+  9      </a>
+
+reaproveita-frontend\src\app\pages\instituicao\instituicao.html:
+  8        <a href="/" class="botao-voltar">
+  9:         ← Voltar para o início
+  10        </a>

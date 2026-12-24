@@ -1,0 +1,226 @@
+:host {
+  display: block;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #f4f1ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Estrutura da página */
+.pagina {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+h1 {
+  margin: 0 0 28px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #f4f1ff;
+}
+
+p {
+  color: #c9c7e6;
+  font-size: 14px;
+}
+
+/* Formulário */
+form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding: 28px;
+  margin-top: 20px;
+  background: #171a36;
+  border: 1px solid #262a4d;
+  border-radius: 18px;
+}
+
+form p {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  font-weight: 500;
+}
+
+form > select {
+  grid-column: 1 / -1;
+}
+
+form p:nth-of-type(3) {
+  grid-column: 1 / -1;
+}
+
+/* Campos de preenchimento */
+input:not([type='checkbox']),
+select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #343963;
+  border-radius: 12px;
+  background: #0f1226;
+  color: #f4f1ff;
+  color-scheme: dark;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 4px #7c5ce033;
+}
+
+input::placeholder {
+  color: #777b9d;
+}
+
+/* Confirmação de segurança alimentar */
+form label {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #343963;
+  border-radius: 12px;
+  background: #0f1226;
+  color: #c9c7e6;
+  font-size: 14px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: #7c5ce0;
+  cursor: pointer;
+}
+
+/* Botões */
+button {
+  padding: 12px 22px;
+  border: 1px solid #7c5ce0;
+  border-radius: 12px;
+  background: #7c5ce0;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #8d70ed;
+  box-shadow: 0 4px 16px #7c5ce033;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+/* Botão carregar sobras */
+.pagina > button {
+  margin: 0 8px 8px 0;
+  background: #171a36;
+  border-color: #7c5ce0;
+  color: #c4b5fd;
+}
+
+.pagina > button:hover {
+  background: #262044;
+}
+
+/* Botão publicar */
+form > button {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 48px;
+  background: linear-gradient(135deg, #7c5ce0, #6845ce);
+}
+
+/* Mensagens da API */
+p[role='status']:empty {
+  display: none;
+}
+
+p[role='status']:not(:empty) {
+  padding: 14px;
+  border: 1px solid #7c5ce066;
+  border-radius: 10px;
+  background: #7c5ce015;
+  color: #c4b5fd;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .pagina {
+    padding: 24px 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  form {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+    gap: 18px;
+  }
+
+  .pagina > button {
+    width: 100%;
+  }
+  /* Cartões das doações */
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.doacao {
+  padding: 18px;
+  background: #171a36;
+  border: 1px solid #262a4d;
+  border-radius: 16px;
+}
+.doacao p { margin: 8px 0; }
+.doacao .item { color: #f4f1ff; font-size: 18px; }
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.situacao {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #343963;
+  font-size: 12px;
+}
+.situacao[data-status='DISPONIVEL'] { background: #14532d; }
+.situacao[data-status='ACEITA'] { background: #713f12; }
+.situacao[data-status='CANCELADA'] { background: #7f1d1d; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.acoes .cancelar { background: transparent; }
+form p.campo:nth-of-type(n) { grid-column: auto; }
+form p.campo.inteiro { grid-column: 1 / -1; }
+}

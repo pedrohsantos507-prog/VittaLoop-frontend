@@ -1,0 +1,149 @@
+<div class="pagina">
+  <main>
+    <section class="banner">
+      <div class="container banner-conteudo">
+        <div class="banner-texto">
+          <span class="etiqueta">Um novo jeito de consumir</span>
+          <h1>
+            O que sobra para você, pode ser esperança para alguém!
+            <span>Compartilhe esperança, alimente o futuro.</span>
+          </h1>
+          <p>
+            Conectamos pessoas, instituições e estabelecimentos para promover a doação de alimentos,
+            combater o desperdício e levar mais alimentos a quem precisa.
+          </p>
+
+          <div class="banner-botoes">
+            <a
+              [routerLink]="auth.autenticado() ? auth.painel() : '/cadastro'"
+              class="botao botao-principal"
+              >{{ auth.autenticado() ? 'Meu painel' : 'Começar agora' }}</a
+            >
+            <a href="/sobre" class="botao botao-secundario">Saiba mais</a>
+          </div>
+
+          <div class="banner-informacao">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 21v-9M12 12C12 8 9 6 4 6c0 4 3 6 8 6zM12 12c0-5 3-8 8-8 0 5-3 8-8 8zM7 21h10"
+              />
+            </svg>
+            <div>
+              <strong>Pequenas atitudes.</strong>
+              <p>Grandes mudanças.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="banner-visual">
+          <div class="circulo-fundo">
+            <svg class="ilustracao" viewBox="0 0 100 100" aria-hidden="true">
+              <g class="orbita">
+                <path
+                  d="M50 12 A38 38 0 1 1 17 31"
+                  fill="none"
+                  stroke="#a78bfa"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <path d="M21 24 L24 36 L11 29 Z" fill="#a78bfa" />
+              </g>
+              <g class="maca">
+                <path
+                  d="M50 41c-6-6-22-4-22 12 0 12 10 24 16 24 3 0 4-2 6-2s3 2 6 2c6 0 16-12 16-24 0-16-16-18-22-12z"
+                  fill="#f4f1ff"
+                />
+                <path d="M50 37c0-8 6-14 14-14 0 8-6 14-14 14z" fill="#c4b5fd" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="cartao-sustentavel">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 11a8 8 0 0 0-14-5L4 8M4 3v5h5M4 13a8 8 0 0 0 14 5l2-2M20 21v-5h-5" />
+            </svg>
+            <strong>Consumo sustentável</strong>
+          </div>
+
+          <div class="cartao-doacao">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" />
+            </svg>
+            <div>
+              <strong>Doação feita!</strong>
+              <small>Alguém foi ajudado hoje</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="como-funciona">
+      <div class="container">
+        <div class="titulo-secao">
+          <h2>Como funciona?</h2>
+          <p>Três passos para fazer parte dessa transformação.</p>
+        </div>
+
+        <div class="etapas">
+          <div class="etapa-card">
+            <div class="etapa-icone">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6" />
+              </svg>
+            </div>
+            <span class="etapa-numero">PASSO 1</span>
+            <h3>Cadastre-se</h3>
+            <p>Crie sua conta gratuitamente e faça parte da comunidade Reaproveita+.</p>
+          </div>
+
+          <div class="etapa-card">
+            <div class="etapa-icone">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 15l6-6M10 6l2-2a5 5 0 0 1 7 7l-2 2M14 18l-2 2a5 5 0 0 1-7-7l2-2" />
+              </svg>
+            </div>
+            <span class="etapa-numero">PASSO 2</span>
+            <h3>Conecte-se</h3>
+            <p>Conecte doadores a instituições e pessoas que precisam de alimentos.</p>
+          </div>
+
+          <div class="etapa-card">
+            <div class="etapa-icone">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 21v-9M12 12C12 8 9 6 4 6c0 4 3 6 8 6zM12 12c0-5 3-8 8-8 0 5-3 8-8 8zM7 21h10"
+                />
+              </svg>
+            </div>
+            <span class="etapa-numero">PASSO 3</span>
+            <h3>Transforme!</h3>
+            <p>Ajude a reduzir o desperdício e transforme alimentos em novas oportunidades.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chamada-final">
+      <div class="container chamada-conteudo">
+        <div>
+          <h2>Vamos fazer a diferença juntos?</h2>
+          <p>Faça parte da nova modernidade!</p>
+        </div>
+        <a
+          [routerLink]="auth.autenticado() ? auth.painel() : '/cadastro'"
+          class="botao botao-branco"
+          >{{ auth.autenticado() ? 'Acessar painel' : 'Faça parte do Reaproveita+' }}</a
+        >
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <a href="/" class="logo-rodape">Reaproveita+</a>
+      <p>Reutilizar é cuidar do futuro.</p>
+      <span class="copyright">© 2026 Reaproveita+</span>
+    </div>
+  </footer>
+</div>

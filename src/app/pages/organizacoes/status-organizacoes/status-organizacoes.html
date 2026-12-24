@@ -1,0 +1,147 @@
+<section class="pagina-organizacoes">
+  <!-- Cabeçalho -->
+  <header class="cabecalho-organizacoes">
+    <span class="subtitulo">GERENCIAMENTO</span>
+
+    <h1>Minhas organizações</h1>
+
+    <p>Gerencie e acompanhe suas organizações cadastradas.</p>
+  </header>
+
+  <!-- Mensagens do sistema -->
+  @if (mensagem()) {
+    <div class="mensagem" role="status">
+      {{ mensagem() }}
+    </div>
+  }
+
+  <!-- Indicadores -->
+
+  <div class="indicadores">
+    <div class="indicador">
+      <span>Total de organizações</span>
+      <strong>{{ totalOrganizacoes() }}</strong>
+    </div>
+
+    <div class="indicador indicador-aprovadas">
+      <span>Aprovadas</span>
+      <strong>{{ totalAprovadas() }}</strong>
+    </div>
+
+    <div class="indicador indicador-pendentes">
+      <span>Pendentes</span>
+      <strong>{{ totalPendentes() }}</strong>
+    </div>
+
+    <div class="indicador indicador-rejeitadas">
+      <span>Rejeitadas</span>
+      <strong>{{ totalRejeitadas() }}</strong>
+    </div>
+  </div>
+
+  <!-- Lista de organizações -->
+  <div class="titulo-secao">
+    <h2>Organizações cadastradas</h2>
+  </div>
+
+  <div class="lista-organizacoes">
+    @for (o of lista(); track o.id) {
+      <article class="card-organizacao">
+        <div class="icone-organizacao">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M9 21v-4h6v4" />
+            <path d="M7 7h.01M12 7h.01M17 7h.01" />
+            <path d="M7 12h.01M12 12h.01M17 12h.01" />
+          </svg>
+        </div>
+
+        <div class="informacoes-organizacao">
+          <h3>{{ o.nome }}</h3>
+
+          <span
+            class="status"
+            [class.aprovada]="o.status === 'APROVADA'"
+            [class.pendente]="o.status === 'PENDENTE'"
+            [class.rejeitada]="o.status === 'REJEITADA'"
+          >
+            <span class="status-ponto"></span>
+            {{ o.status }}
+          </span>
+        </div>
+      </article>
+    } @empty {
+      <div class="estado-vazio">
+        <h3>Nenhuma organização cadastrada</h3>
+
+        <p>Cadastre uma organização para começar.</p>
+      </div>
+    }
+  </div>
+
+  <!-- Ações rápidas -->
+  <div class="painel-acoes">
+    <h2>Ações rápidas</h2>
+
+    <p>Cadastre organizações ou gerencie seus vínculos.</p>
+
+    <div class="acoes">
+      <a class="botao botao-primario" routerLink="/organizacoes/cadastro-estabelecimento">
+        + Cadastrar estabelecimento
+      </a>
+
+      <a class="botao botao-secundario" routerLink="/organizacoes/cadastro-instituicao">
+        + Cadastrar instituição
+      </a>
+
+      <button type="button" class="botao botao-secundario" (click)="ver()">Meus convites</button>
+
+      <a class="botao botao-secundario" routerLink="/confirmar-email"> Confirmar e-mail </a>
+    </div>
+  </div>
+
+  @if (carregandoConvites()) {
+    <div class="mensagem">Carregando convites...</div>
+  } @else if (convitesConsultados() && convites().length === 0) {
+    <div class="estado-vazio">
+      <h3>Nenhum convite disponível</h3>
+      <p>Você não possui convites pendentes.</p>
+    </div>
+  }
+
+  <!-- Convites -->
+  @if (convites().length > 0) {
+    <div class="painel-convites">
+      <h2>Meus convites</h2>
+
+      @for (c of convites(); track c.id) {
+        <div class="card-convite">
+          <div>
+            <h3>{{ c.cargo }}</h3>
+
+            <p>Organização #{{ c.organizacaoId }}</p>
+          </div>
+
+          <button type="button" class="botao botao-primario" (click)="aceitar(c.id)">
+            Aceitar convite
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Sessão -->
+  <footer class="rodape-organizacoes">
+    <button type="button" class="botao botao-sair" (click)="sair()">Sair da conta</button>
+  </footer>
+</section>

@@ -1,0 +1,153 @@
+:host {
+  display: block;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #f4f1ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.pagina-instituicao {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px;
+}
+h1,
+h2,
+h3 {
+  margin: 0 0 8px;
+}
+p {
+  margin: 0;
+  color: #b9b6dc;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.botao-voltar {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #c4b5fd;
+  text-decoration: none;
+}
+
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid #2d3160;
+  border-radius: 16px;
+  background: #1b1e40;
+}
+
+.perfil small {
+  display: block;
+  color: #b9b6dc;
+}
+
+.boas-vindas,
+.card,
+.painel-ofertas {
+  border: 1px solid #2d3160;
+  border-radius: 18px;
+  background: #1b1e40;
+  animation: surgir 0.6s ease backwards;
+}
+
+.boas-vindas {
+  padding: 28px;
+  background: linear-gradient(120deg, #4c2f9e, #1b1e40);
+}
+.boas-vindas p {
+  color: #e4e2f7;
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.card {
+  padding: 24px;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+.card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #a78bfa;
+}
+
+.icone {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #a78bfa;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card .icone {
+  margin-bottom: 14px;
+}
+.painel-ofertas {
+  padding: 24px;
+}
+
+.estado-vazio {
+  margin-top: 18px;
+  padding: 36px 20px;
+  border: 2px dashed #3d3a75;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.icone.grande {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 10px;
+  animation: flutuar 4s ease-in-out infinite;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flutuar {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

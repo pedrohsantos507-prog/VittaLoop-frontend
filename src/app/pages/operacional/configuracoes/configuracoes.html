@@ -1,0 +1,63 @@
+<section class="pagina">
+  <h1>Configurações do estabelecimento</h1>
+
+  @if (carregando()) {
+    <p>Carregando...</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
+    <label>
+      Nome do estabelecimento
+      <input type="text" formControlName="nome" />
+    </label>
+    @if (form.controls.nome.touched && form.controls.nome.invalid) {
+      <small class="erro">Informe o nome (mínimo 2 letras).</small>
+    }
+
+    <label>
+      Telefone
+      <input type="text" formControlName="telefone" placeholder="(79) 99999-9999" />
+    </label>
+    @if (form.controls.telefone.touched && form.controls.telefone.invalid) {
+      <small class="erro">Informe o telefone.</small>
+    }
+
+    <label>
+      Endereço
+      <input type="text" formControlName="endereco" />
+    </label>
+    @if (form.controls.endereco.touched && form.controls.endereco.invalid) {
+      <small class="erro">Informe o endereço.</small>
+    }
+
+    <label>
+      Horário de abertura
+      <input type="time" formControlName="horarioAbertura" />
+    </label>
+    @if (form.controls.horarioAbertura.touched && form.controls.horarioAbertura.invalid) {
+      <small class="erro">Informe o horário de abertura.</small>
+    }
+
+    <label>
+      Horário de fechamento
+      <input type="time" formControlName="horarioFechamento" />
+    </label>
+    @if (form.controls.horarioFechamento.touched && form.controls.horarioFechamento.invalid) {
+      <small class="erro">Informe o horário de fechamento.</small>
+    }
+
+    <div class="botoes">
+      <button type="submit" [disabled]="salvando()">
+        {{ salvando() ? 'Salvando...' : 'Salvar configurações' }}
+      </button>
+    </div>
+  </form>
+
+  @if (sucesso()) {
+    <p class="sucesso">{{ sucesso() }}</p>
+  }
+
+  @if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  }
+</section>

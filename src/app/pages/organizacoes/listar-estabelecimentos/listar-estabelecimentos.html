@@ -1,0 +1,59 @@
+<div class="pagina-estabelecimentos">
+  <section class="titulo-pagina">
+    <div>
+      <h1>Estabelecimentos cadastrados</h1>
+      <p>Consulte e gerencie os estabelecimentos parceiros do Reaproveita.</p>
+    </div>
+
+    <a routerLink="/organizacoes/cadastro-estabelecimento" class="botao-novo">
+      + Novo estabelecimento
+    </a>
+  </section>
+
+  <section class="painel">
+    <input
+      type="text"
+      [(ngModel)]="pesquisa"
+      placeholder="Pesquisar pelo nome do estabelecimento..."
+    />
+
+    <div class="tabela-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Estabelecimento</th>
+            <th>CNPJ</th>
+            <th>Responsável</th>
+            <th>Cidade</th>
+            <th>E-mail</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let estabelecimento of estabelecimentosFiltrados">
+            <td>{{ estabelecimento.nome }}</td>
+            <td>{{ estabelecimento.cnpj }}</td>
+            <td>{{ estabelecimento.responsavel }}</td>
+            <td>{{ estabelecimento.cidade }} - {{ estabelecimento.estado }}</td>
+            <td>{{ estabelecimento.email }}</td>
+            <td>
+              <button class="botao-excluir" (click)="excluirEstabelecimento(estabelecimento)">
+                Excluir
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mensagem-vazia" *ngIf="estabelecimentosFiltrados.length === 0">
+      <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true">
+        <path d="M3 9l2-5h14l2 5M3 9h18M5 9v11h14V9M9 20v-6h6v6" />
+      </svg>
+      <h2>Nenhum estabelecimento encontrado</h2>
+      <p>Cadastre um estabelecimento ou tente outra pesquisa.</p>
+    </div>
+
+    <div class="total">Total de estabelecimentos: {{ estabelecimentos.length }}</div>
+  </section>
+</div>

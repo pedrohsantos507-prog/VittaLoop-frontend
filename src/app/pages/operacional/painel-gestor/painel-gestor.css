@@ -354,3 +354,14 @@ button:disabled {
     padding: 16px;
   }
 }
+
+/* Personalização das barras de rolagem */
+
+.recomendacoes-lista,
+.atividade-lista,
+.grafico-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #6d50bb #171a36;
+  scrollbar-gutter: stable;
+  padding-right: 10px;
+}

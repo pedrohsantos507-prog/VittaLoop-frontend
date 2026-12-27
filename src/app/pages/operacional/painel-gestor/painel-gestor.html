@@ -55,8 +55,9 @@
       track item.titulo
     ) {
       <article class="cartao" [class]="'cartao ' + item.cor">
-        <span class="titulo">{{ item.titulo }}</span
-        ><strong class="numero">{{ dados() ? item.valor : '—' }}</strong
+        <span class="titulo">{{ item.titulo }}</span><strong class="numero">{{
+          dados() ? item.valor : '—'
+        }}</strong
         ><span>Registros no período</span>
       </article>
     }
@@ -102,8 +103,9 @@
         @for (l of lotesAbertos().slice(0, 6); track l.id) {
           <div class="lote">
             <div>
-              <strong>{{ l.nomeAlimento ?? 'Alimento #' + l.alimentoId }}</strong
-              ><small>Lote #{{ l.id }} · {{ l.data.split('-').reverse().join('/') }}</small>
+              <strong>{{ l.nomeAlimento ?? 'Alimento #' + l.alimentoId }}</strong><small
+                >Lote #{{ l.id }} · {{ l.data.split('-').reverse().join('/') }}</small
+              >
             </div>
             <strong>{{ formatar(l.saldo ?? 0) }} {{ l.unidadeMedida }}</strong>
           </div>
@@ -136,8 +138,7 @@
         <div class="recomendacoes-lista">
           @for (r of recomendacoes(); track r.nome) {
             <div class="recomendacao">
-              <strong>{{ r.nome }}</strong
-              ><span [class.sem-historico]="!r.temHistorico">{{
+              <strong>{{ r.nome }}</strong><span [class.sem-historico]="!r.temHistorico">{{
                 r.temHistorico
                   ? formatar(r.sugestao) + ' ' + r.unidadeMedida + ' / dia'
                   : 'Sem histórico'

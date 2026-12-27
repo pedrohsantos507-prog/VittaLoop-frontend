@@ -162,3 +162,35 @@ td .perigo {
   accent-color: #7c5ce0;
   cursor: pointer;
 }
+.modo-cadastro {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.modo-cadastro button {
+  background: #13162e;
+  border: 1px solid #45416d;
+}
+.modo-cadastro button.selecionado {
+  background: #7c5ce0;
+  border-color: #a78bfa;
+}
+.modo-cadastro p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 14px;
+}
+.sucesso {
+  color: #86efac;
+  padding: 12px 16px;
+  background: #14352c;
+  border-radius: 12px;
+}
+.link-convites {
+  color: #c4b5fd;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

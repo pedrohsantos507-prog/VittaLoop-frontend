@@ -1,55 +1,66 @@
 <section class="pagina">
   <h1>Alimentos</h1>
 
-  <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
-    <label>
-      Nome
-      <input type="text" formControlName="nome" placeholder="Ex.: Arroz cozido" />
-    </label>
-    @if (form.controls.nome.touched && form.controls.nome.invalid) {
-      <small class="erro">Informe o nome (mínimo 2 letras).</small>
-    }
-
-    <label>
-      Categoria
-      <select formControlName="categoriaId">
-        <option [ngValue]="0">Selecione...</option>
-        @for (c of categorias(); track c.id) {
-          <option [ngValue]="c.id">{{ c.nome }}</option>
-        }
-      </select>
-    </label>
-    @if (form.controls.categoriaId.touched && form.controls.categoriaId.invalid) {
-      <small class="erro">Escolha uma categoria.</small>
-    }
-
-    <label>
-      Unidade de medida
-      <select formControlName="unidadeMedida">
-        @for (u of unidades; track u) {
-          <option [value]="u">{{ u }}</option>
-        }
-      </select>
-    </label>
-
-    <label>
-      Preço unitário (R$)
-      <input type="number" step="0.01" formControlName="precoUnitario" />
-    </label>
-    @if (form.controls.precoUnitario.touched && form.controls.precoUnitario.invalid) {
-      <small class="erro">Informe um preço válido (zero ou maior).</small>
-    }
-
-    <div class="botoes">
-      <button type="submit">
-        {{ editandoId() === null ? 'Cadastrar' : 'Salvar alterações' }}
-      </button>
-      @if (editandoId() !== null) {
-        <button type="button" class="secundario" (click)="cancelarEdicao()">Cancelar</button>
+  @if (gestor()) {
+    <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
+      <label>
+        Nome
+        <input type="text" formControlName="nome" placeholder="Ex.: Arroz cozido" />
+      </label>
+      @if (form.controls.nome.touched && form.controls.nome.invalid) {
+        <small class="erro">Informe o nome (mínimo 2 letras).</small>
       }
-    </div>
-  </form>
 
+      <label>
+        Categoria
+        <select formControlName="categoriaId">
+          <option [ngValue]="0">Selecione...</option>
+          @for (c of categorias(); track c.id) {
+            <option [ngValue]="c.id">{{ c.nome }}</option>
+          }
+        </select>
+      </label>
+      @if (form.controls.categoriaId.touched && form.controls.categoriaId.invalid) {
+        <small class="erro">Escolha uma categoria.</small>
+      }
+
+      @if (!categorias().length) {
+        <p class="erro">
+          Cadastre uma categoria primeiro.
+          <a routerLink="/operacional/categorias">Abrir categorias</a>
+        </p>
+      }
+      <label>
+        Unidade de medida
+        <select formControlName="unidadeMedida">
+          @for (u of unidades; track u) {
+            <option [value]="u">{{ u }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Preço unitário (R$)
+        <input type="number" step="0.01" formControlName="precoUnitario" />
+      </label>
+      @if (form.controls.precoUnitario.touched && form.controls.precoUnitario.invalid) {
+        <small class="erro">Informe um preço válido (zero ou maior).</small>
+      }
+
+      <div class="botoes">
+        <button type="submit" [disabled]="salvando() || !categorias().length">
+          {{ editandoId() === null ? 'Cadastrar' : 'Salvar alterações' }}
+        </button>
+        @if (editandoId() !== null) {
+          <button type="button" class="secundario" (click)="cancelarEdicao()">Cancelar</button>
+        }
+      </div>
+    </form>
+  }
+
+  @if (sucesso()) {
+    <p role="status" class="sucesso">{{ sucesso() }}</p>
+  }
   @if (erro()) {
     <p class="erro">{{ erro() }}</p>
   }
@@ -102,9 +113,36 @@
               <td>{{ a.unidadeMedida }}</td>
               <td>R$ {{ a.precoUnitario.toFixed(2) }}</td>
               <td>
-                <button type="button" (click)="editar(a)">Editar</button>
-                <button type="button" class="perigo" (click)="excluir(a)">Excluir</button>
+                @if (gestor()) {
+                  <button type="button" (click)="editar(a)">Editar</button>
+                  <button type="button" class="perigo" (click)="excluir(a)">Excluir</button>
+                } @else {
+                  <span>Somente leitura</span>
+                }
               </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (gestor() && inativos().length) {
+    <h2>Alimentos inativos</h2>
+    <div class="tabela-responsiva">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (a of inativos(); track a.id) {
+            <tr>
+              <td>{{ a.nome }}</td>
+              <td>{{ nomeCategoria(a.categoriaId) }}</td>
+              <td><button type="button" (click)="reativar(a)">Reativar</button></td>
             </tr>
           }
         </tbody>

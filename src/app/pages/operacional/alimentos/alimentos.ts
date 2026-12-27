@@ -1,3 +1,7 @@
+import { AuthService } from '../../../core/services/auth.service';
+import { mensagemApi } from '../../../core/api-erro';
+import { RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Alimento, Categoria } from '../../../core/models/operacional.model';
@@ -6,27 +10,32 @@ import { CategoriaService } from '../../../core/services/categoria.service';
 
 @Component({
   selector: 'app-alimentos',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './alimentos.html',
   styleUrl: './alimentos.css',
 })
 export class Alimentos implements OnInit {
+  private auth = inject(AuthService);
+  gestor = computed(() => this.auth.contextoAtivo()?.perfil === 'GESTOR');
   private fb = inject(FormBuilder);
   private alimentoService = inject(AlimentoService);
   private categoriaService = inject(CategoriaService);
 
   alimentos = signal<Alimento[]>([]);
+  inativos = signal<Alimento[]>([]);
   categorias = signal<Categoria[]>([]);
   carregando = signal(false);
   erro = signal('');
+  sucesso = signal('');
+  salvando = signal(false);
   editandoId = signal<number | null>(null);
 
-  unidades = ['kg', 'g', 'L', 'ml', 'un'];
+  unidades = ['KG', 'G', 'L', 'ML', 'UN'];
 
   form = this.fb.nonNullable.group({
     nome: ['', [Validators.required, Validators.minLength(2)]],
     categoriaId: [0, [Validators.min(1)]],
-    unidadeMedida: ['kg', [Validators.required]],
+    unidadeMedida: ['KG', [Validators.required]],
     precoUnitario: [0, [Validators.required, Validators.min(0)]],
   });
 
@@ -57,7 +66,24 @@ export class Alimentos implements OnInit {
     });
   }
 
+  reativar(alimento: Alimento): void {
+    if (!confirm('Reativar "' + alimento.nome + '"?')) return;
+    this.alimentoService.reativar(alimento.id).subscribe({
+      next: () => {
+        this.carregar();
+        this.sucesso.set('Alimento reativado.');
+      },
+      error: (e) => this.erro.set(mensagemApi(e, 'Não foi possível reativar o alimento.')),
+    });
+  }
+
   carregar(): void {
+    if (this.gestor())
+      this.alimentoService.listarInativos().subscribe({
+        next: (r) => this.inativos.set(r),
+        error: (e) =>
+          this.erro.set(mensagemApi(e, 'Não foi possível consultar os alimentos inativos.')),
+      });
     this.carregando.set(true);
     this.erro.set('');
     this.alimentoService.listar().subscribe({
@@ -78,23 +104,33 @@ export class Alimentos implements OnInit {
   }
 
   salvar(): void {
+    if (this.salvando()) return;
+    this.erro.set('');
+    this.sucesso.set('');
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
     const dados = this.form.getRawValue();
+    dados.nome = dados.nome.trim();
+    if (dados.nome.length < 2) {
+      this.erro.set('Informe o nome do alimento.');
+      return;
+    }
     const id = this.editandoId();
 
     const chamada =
       id === null ? this.alimentoService.criar(dados) : this.alimentoService.atualizar(id, dados);
 
-    chamada.subscribe({
+    this.salvando.set(true);
+    chamada.pipe(finalize(() => this.salvando.set(false))).subscribe({
       next: () => {
         this.cancelarEdicao();
         this.carregar();
+        this.sucesso.set('Alimento salvo com sucesso.');
       },
-      error: () => this.erro.set('Não foi possível salvar o alimento.'),
+      error: (e) => this.erro.set(mensagemApi(e, 'Não foi possível salvar o alimento.')),
     });
   }
 
@@ -103,7 +139,7 @@ export class Alimentos implements OnInit {
     this.form.setValue({
       nome: alimento.nome,
       categoriaId: alimento.categoriaId,
-      unidadeMedida: alimento.unidadeMedida,
+      unidadeMedida: alimento.unidadeMedida.toUpperCase(),
       precoUnitario: alimento.precoUnitario,
     });
   }

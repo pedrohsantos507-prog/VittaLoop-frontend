@@ -1,3 +1,4 @@
+import { AuthService } from '../../../core/services/auth.service';
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Categoria } from '../../../core/models/operacional.model';
@@ -10,6 +11,8 @@ import { CategoriaService } from '../../../core/services/categoria.service';
   styleUrl: './categorias.css',
 })
 export class Categorias implements OnInit {
+  private auth = inject(AuthService);
+  gestor = computed(() => this.auth.contextoAtivo()?.perfil === 'GESTOR');
   private fb = inject(FormBuilder);
   private service = inject(CategoriaService);
 

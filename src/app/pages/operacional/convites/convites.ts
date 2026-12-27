@@ -1,3 +1,4 @@
+import { mensagemApi } from '../../../core/api-erro';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Convite } from '../../../core/models/operacional.model';
@@ -53,11 +54,13 @@ export class Convites implements OnInit {
 
     this.service.criar(this.form.getRawValue()).subscribe({
       next: () => {
-        this.sucesso.set('Convite enviado com sucesso.');
+        this.sucesso.set(
+          'Convite registrado com sucesso. O funcionário poderá aceitá-lo pelo site.',
+        );
         this.form.reset({ email: '', cargo: '' });
         this.carregar();
       },
-      error: () => this.erro.set('Não foi possível enviar o convite.'),
+      error: (e) => this.erro.set(mensagemApi(e, 'Não foi possível registrar o convite.')),
     });
   }
 

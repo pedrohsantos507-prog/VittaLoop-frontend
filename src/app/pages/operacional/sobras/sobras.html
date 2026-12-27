@@ -2,33 +2,49 @@
   <h1>Registro de sobras</h1>
 
   <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
-    <label
-      >Lote de produção
+    <label>
+      Lote de produção
       <select formControlName="producaoId">
-        <option [ngValue]="0">Selecione</option>
-        @for (l of lotes(); track l.id) {
+        <option [ngValue]="0">Selecione um lote</option>
+        @for (l of lotesDisponiveis(); track l.id) {
           <option [ngValue]="l.id">
-            #{{ l.id }} — {{ nomeAlimento(l.alimentoId) }} — {{ l.data }}
+            #{{ l.id }} · {{ nomeAlimento(l.alimentoId) }} ·
+            {{ l.data.split('-').reverse().join('/') }} · {{ formatar(saldo(l)) }}
+            {{ unidadeAlimento(l.alimentoId) }}
           </option>
         }
-      </select></label
-    >
-    <label>
-      Alimento
-      <select formControlName="alimentoId">
-        <option [ngValue]="0">Selecione...</option>
-        @for (a of alimentos(); track a.id) {
-          <option [ngValue]="a.id">{{ a.nome }} ({{ a.unidadeMedida }})</option>
-        }
       </select>
+      @if (!lotesDisponiveis().length) {
+        <small class="sem-saldo"
+          >Nenhum lote com saldo.
+          <a routerLink="/operacional/producao">Registrar produção</a></small
+        >
+      }
     </label>
-    @if (form.controls.alimentoId.touched && form.controls.alimentoId.invalid) {
-      <small class="erro">Escolha um alimento.</small>
+    <label>
+      Alimento do lote
+      <output class="campo-leitura">{{
+        loteAtual() ? nomeAlimento(loteAtual()!.alimentoId) : 'Selecione o lote'
+      }}</output>
+    </label>
+    @if (loteAtual(); as lote) {
+      <div class="saldo-lote">
+        <span>Disponível no lote</span>
+        <strong>{{ formatar(saldoDisponivel()) }} {{ unidadeAlimento(lote.alimentoId) }}</strong>
+        <span
+          >Produzido: {{ formatar(lote.quantidade) }} {{ unidadeAlimento(lote.alimentoId) }}</span
+        >
+      </div>
     }
-
     <label>
       Quantidade que sobrou
-      <input type="number" step="0.01" formControlName="quantidade" />
+      <input
+        type="number"
+        step="0.001"
+        min="0.001"
+        [attr.max]="saldoDisponivel()"
+        formControlName="quantidade"
+      />
     </label>
     @if (form.controls.quantidade.touched && form.controls.quantidade.invalid) {
       <small class="erro">Informe uma quantidade maior que zero.</small>
@@ -36,7 +52,7 @@
 
     <label>
       Data
-      <input type="date" formControlName="data" />
+      <input type="date" [attr.min]="loteAtual()?.data ?? null" formControlName="data" />
     </label>
     @if (form.controls.data.touched && form.controls.data.invalid) {
       <small class="erro">Informe a data.</small>
@@ -53,7 +69,7 @@
     </label>
 
     <div class="botoes">
-      <button type="submit">
+      <button type="submit" [disabled]="salvando() || !lotesDisponiveis().length">
         {{ editandoId() === null ? 'Registrar' : 'Salvar alterações' }}
       </button>
       @if (editandoId() !== null) {
@@ -63,7 +79,12 @@
   </form>
 
   @if (erro()) {
-    <p class="erro">{{ erro() }}</p>
+    @if (erro()) {
+      <p class="erro" role="alert">{{ erro() }}</p>
+    }
+    @if (sucesso()) {
+      <p class="sucesso" role="status">{{ sucesso() }}</p>
+    }
   }
 
   <div class="filtros-lista">
@@ -114,8 +135,12 @@
               <td>{{ r.quantidade }} {{ unidadeAlimento(r.alimentoId) }}</td>
               <td>{{ r.destino || '-' }}</td>
               <td>
-                <button type="button" (click)="editar(r)">Editar</button>
-                <button type="button" class="perigo" (click)="excluir(r)">Excluir</button>
+                @if (gestor()) {
+                  <button type="button" (click)="editar(r)">Editar</button>
+                  <button type="button" class="perigo" (click)="excluir(r)">Excluir</button>
+                } @else {
+                  <span>Somente leitura</span>
+                }
               </td>
             </tr>
           }

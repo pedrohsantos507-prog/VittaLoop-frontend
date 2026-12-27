@@ -2,18 +2,11 @@
   <header class="topo">
     <div>
       <h1>Painel do gestor</h1>
-      @if (auth.usuarioAtual(); as usuario) {
-        <p>
-          Olá, <strong>{{ usuario.nome }}</strong>
-          @if (auth.contextoAtivo(); as contexto) {
-            — {{ contexto.nomeOrganizacao }}
-          }
-        </p>
-      } @else {
-        <p>Acompanhe os registros do estabelecimento.</p>
-      }
+      <p>
+        {{ auth.contextoAtivo()?.nomeOrganizacao ?? 'Seu estabelecimento' }} · Olá,
+        {{ auth.usuarioAtual()?.nome }}
+      </p>
     </div>
-
     <div class="periodos" aria-label="Período do dashboard">
       @for (n of [1, 7, 30]; track n) {
         <button
@@ -25,64 +18,160 @@
           {{ n === 1 ? 'Hoje' : n + ' dias' }}
         </button>
       }
-      <button type="button" (click)="carregarResumo()" [disabled]="carregando()">Atualizar</button>
+      <button
+        type="button"
+        (click)="carregarResumo(); carregarRecomendacoes()"
+        [disabled]="carregando()"
+      >
+        Atualizar
+      </button>
     </div>
   </header>
-
   @if (carregando()) {
-    <p class="aviso" role="status">Carregando indicadores...</p>
+    <p class="aviso" role="status">Carregando indicadores…</p>
   }
   @if (erro()) {
-    <p class="aviso erro" role="alert">
-      {{ erro() }} Verifique a conexão com a API e tente atualizar.
-    </p>
+    <p class="aviso erro" role="alert">{{ erro() }} Verifique a API e tente atualizar.</p>
   }
-
+  <div class="atalhos">
+    <a routerLink="/operacional/producao">+ Registrar produção</a>
+    <a routerLink="/operacional/vendas">+ Registrar venda</a>
+    <a routerLink="/operacional/sobras">Registrar sobra</a>
+    <a routerLink="/operacional/descartes">Registrar descarte</a>
+  </div>
   <div class="cartoes">
+    <article class="cartao destaque">
+      <span class="titulo">Faturamento no período</span
+      ><strong class="numero">{{ dados() ? moeda.format(valorVendido()) : '—' }}</strong
+      ><span>Receita bruta registrada</span>
+    </article>
     @for (
       item of [
-        { titulo: 'Produções', valor: totalProducao() },
-        { titulo: 'Vendas', valor: totalVendas() },
-        { titulo: 'Valor vendido', valor: moeda.format(valorVendido()) },
-        { titulo: 'Sobras', valor: totalSobras() },
-        { titulo: 'Descartes', valor: totalDescartes() },
+        { titulo: 'Produções', valor: totalProducao(), cor: 'producao' },
+        { titulo: 'Vendas', valor: totalVendas(), cor: 'vendas' },
+        { titulo: 'Sobras sem doação ou descarte', valor: totalSobras(), cor: 'sobras' },
+        { titulo: 'Descartes', valor: totalDescartes(), cor: 'descartes' },
       ];
       track item.titulo
     ) {
-      <div class="cartao">
-        <span class="titulo">{{ item.titulo }}</span>
-        <span class="numero">{{ dados() ? item.valor : '—' }}</span>
-      </div>
+      <article class="cartao" [class]="'cartao ' + item.cor">
+        <span class="titulo">{{ item.titulo }}</span
+        ><strong class="numero">{{ dados() ? item.valor : '—' }}</strong
+        ><span>Registros no período</span>
+      </article>
     }
   </div>
-
-  <div class="conteudo">
-    <div class="caixa">
-      <h2>Registros por dia</h2>
-      <p>Quantidade de registros, não peso ou volume de alimentos.</p>
+  <div class="painel-grid">
+    <article class="caixa grafico">
+      <h2>Faturamento diário</h2>
+      <p>Receita bruta das vendas por dia.</p>
+      @if (dados()) {
+        @if (valorVendido() === 0) {
+          <p class="vazio">Sem faturamento registrado neste período.</p>
+        } @else {
+          <div class="grafico-scroll">
+            <div class="grafico-colunas" [style.min-width.px]="periodo() * 52">
+              @for (dia of faturamentoDia(); track dia.data) {
+                <div class="dia-coluna" [attr.title]="dia.data + ': ' + moeda.format(dia.valor)">
+                  <div class="coluna-trilho">
+                    <div
+                      class="coluna-valor"
+                      [style.height.%]="(100 * dia.valor) / maiorFaturamento()"
+                    ></div>
+                  </div>
+                  <span>{{ dia.data.slice(8, 10) }}/{{ dia.data.slice(5, 7) }}</span>
+                  @if (periodo() <= 7) {
+                    <small>{{ moeda.format(dia.valor) }}</small>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        }
+      } @else {
+        <p class="vazio">Aguardando dados da API.</p>
+      }
+    </article>
+    <article class="caixa lotes">
+      <div class="caixa-titulo">
+        <h2>Lotes com saldo</h2>
+        <span class="contador">{{ dados() ? lotesAbertos().length : '—' }}</span>
+      </div>
+      <p>Disponíveis para venda, sobra ou descarte, independentemente do período.</p>
+      @if (dados()) {
+        @for (l of lotesAbertos().slice(0, 6); track l.id) {
+          <div class="lote">
+            <div>
+              <strong>{{ l.nomeAlimento ?? 'Alimento #' + l.alimentoId }}</strong
+              ><small>Lote #{{ l.id }} · {{ l.data.split('-').reverse().join('/') }}</small>
+            </div>
+            <strong>{{ formatar(l.saldo ?? 0) }} {{ l.unidadeMedida }}</strong>
+          </div>
+        } @empty {
+          <p class="vazio">Nenhum lote disponível.</p>
+        }
+      }
+      <a class="link" routerLink="/operacional/producao">Ver produção →</a>
+    </article>
+    <article class="caixa recomendacoes">
+      <div class="caixa-titulo">
+        <h2>Sugestão de produção</h2>
+        <button
+          type="button"
+          (click)="carregarRecomendacoes()"
+          [disabled]="carregandoRecomendacoes()"
+        >
+          Atualizar
+        </button>
+      </div>
+      <p>
+        Média diária de vendas nos últimos 14 dias completos. Estimativa, não uma garantia de
+        demanda.
+      </p>
+      @if (erroRecomendacoes()) {
+        <p class="aviso erro" role="alert">{{ erroRecomendacoes() }}</p>
+      } @else if (carregandoRecomendacoes()) {
+        <p role="status">Calculando…</p>
+      } @else {
+        <div class="recomendacoes-lista">
+          @for (r of recomendacoes(); track r.nome) {
+            <div class="recomendacao">
+              <strong>{{ r.nome }}</strong
+              ><span [class.sem-historico]="!r.temHistorico">{{
+                r.temHistorico
+                  ? formatar(r.sugestao) + ' ' + r.unidadeMedida + ' / dia'
+                  : 'Sem histórico'
+              }}</span>
+            </div>
+          } @empty {
+            <p class="vazio">Cadastre alimentos e registre vendas para receber sugestões.</p>
+          }
+        </div>
+      }
+    </article>
+    <article class="caixa atividade">
+      <h2>Atividade diária</h2>
+      <p>Número de registros por dia, não quantidade de alimentos.</p>
       <div class="legenda">
         <span class="producao">Produção</span><span class="vendas">Vendas</span
         ><span class="sobras">Sobras</span><span class="descartes">Descartes</span>
       </div>
-
       @if (dados()) {
-        @if (totalProducao() + totalVendas() + totalSobras() + totalDescartes() === 0) {
-          <p>Nenhum registro no período selecionado.</p>
-        } @else {
-          @for (dia of serie(); track dia.data) {
+        <div class="atividade-lista">
+          @for (dia of serie().slice().reverse(); track dia.data) {
             <div class="dia">
               <strong>{{ dia.data.slice(8, 10) }}/{{ dia.data.slice(5, 7) }}</strong>
               <div>
                 @for (
                   barra of [
-                    { tipo: 'producao', nome: 'Produção', valor: dia.producao },
-                    { tipo: 'vendas', nome: 'Vendas', valor: dia.vendas },
-                    { tipo: 'sobras', nome: 'Sobras', valor: dia.sobras },
-                    { tipo: 'descartes', nome: 'Descartes', valor: dia.descartes },
+                    { tipo: 'producao', valor: dia.producao },
+                    { tipo: 'vendas', valor: dia.vendas },
+                    { tipo: 'sobras', valor: dia.sobras },
+                    { tipo: 'descartes', valor: dia.descartes },
                   ];
                   track barra.tipo
                 ) {
-                  <div class="linha" [attr.aria-label]="barra.nome + ': ' + barra.valor">
+                  <div class="linha" [attr.aria-label]="barra.tipo + ': ' + barra.valor">
                     <div class="trilho">
                       <div
                         [class]="'barra ' + barra.tipo"
@@ -95,20 +184,10 @@
               </div>
             </div>
           }
-        }
+        </div>
       } @else {
-        <p class="vazio">
-          Os gráficos serão exibidos quando os dados da API estiverem disponíveis.
-        </p>
+        <p class="vazio">Aguardando dados da API.</p>
       }
-    </div>
+    </article>
   </div>
-</section>
-<section class="caixa">
-  <h2>Sugestão de produção</h2>
-  <p>Média diária de vendas nos últimos 14 dias completos.</p>
-  <button (click)="carregarRecomendacoes()">Calcular</button>
-  @for (r of recomendacoes(); track r.nome) {
-    <p>{{ r.nome }}: {{ r.temHistorico ? r.sugestao + ' ' + r.unidadeMedida : 'Sem histórico' }}</p>
-  }
 </section>

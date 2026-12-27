@@ -145,3 +145,47 @@ td .perigo {
   border-color: #f2708966;
   color: #ff9aa8;
 }
+
+.campo-leitura {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 12px 14px;
+  background: #10142d;
+  border: 1px solid #343963;
+  border-radius: 12px;
+  color: #e9e4ff;
+}
+.saldo-lote {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #122c31;
+  border: 1px solid #245b55;
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: #a9e6cd;
+  font-size: 13px;
+}
+.saldo-lote strong {
+  font-size: 20px;
+  color: #6ee7b7;
+}
+.sem-saldo {
+  color: #fcd34d;
+}
+.sem-saldo a {
+  color: #c4b5fd;
+}
+.sucesso {
+  color: #86efac;
+  background: #16362c;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

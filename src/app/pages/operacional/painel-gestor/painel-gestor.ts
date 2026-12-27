@@ -1,3 +1,5 @@
+import { RouterLink } from '@angular/router';
+import { mensagemApi } from '../../../core/api-erro';
 import { HttpClient } from '@angular/common/http';
 import { API_URL } from '../../../core/api.config';
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
@@ -16,7 +18,7 @@ import { DescarteService } from '../../../core/services/descarte.service';
 
 @Component({
   selector: 'app-painel-gestor',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './painel-gestor.html',
   styleUrl: './painel-gestor.css',
 })
@@ -26,14 +28,25 @@ export class PainelGestor implements OnInit {
   recomendacoes = signal<
     { nome: string; unidadeMedida: string; sugestao: number; temHistorico: boolean }[]
   >([]);
+  erroRecomendacoes = signal('');
+  carregandoRecomendacoes = signal(false);
   carregarRecomendacoes() {
+    this.erroRecomendacoes.set('');
+    this.carregandoRecomendacoes.set(true);
     this.http
       .get<{ nome: string; unidadeMedida: string; sugestao: number; temHistorico: boolean }[]>(
         API_URL + '/recomendacoes',
       )
       .subscribe({
-        next: (r) => this.recomendacoes.set(r),
-        error: () => this.recomendacoes.set([]),
+        next: (r) => {
+          this.recomendacoes.set(r);
+          this.carregandoRecomendacoes.set(false);
+        },
+        error: (e) => {
+          this.recomendacoes.set([]);
+          this.erroRecomendacoes.set(mensagemApi(e, 'Não foi possível carregar as sugestões.'));
+          this.carregandoRecomendacoes.set(false);
+        },
       });
   }
   private producaoService = inject(ProducaoService);
@@ -79,6 +92,22 @@ export class PainelGestor implements OnInit {
         ?.vendas.filter((x) => this.dias().includes(x.data.slice(0, 10)))
         .reduce((s, x) => s + Number(x.valorTotal), 0) ?? 0,
   );
+  lotesAbertos = computed(() =>
+    (this.dados()?.producao ?? []).filter((p) => (p.saldo ?? 0) > 0 && p.alimentoAtivo !== false),
+  );
+  faturamentoDia = computed(() =>
+    this.dias().map((data) => ({
+      data,
+      valor:
+        this.dados()
+          ?.vendas.filter((v) => v.data === data)
+          .reduce((s, v) => s + Number(v.valorTotal), 0) ?? 0,
+    })),
+  );
+  maiorFaturamento = computed(() => Math.max(1, ...this.faturamentoDia().map((d) => d.valor)));
+  formatar(n: number): string {
+    return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 }).format(n);
+  }
   maximo = computed(() =>
     Math.max(1, ...this.serie().flatMap((x) => [x.producao, x.vendas, x.sobras, x.descartes])),
   );

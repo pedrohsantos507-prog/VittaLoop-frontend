@@ -145,3 +145,14 @@ td .perigo {
   border-color: #f2708966;
   color: #ff9aa8;
 }
+
+.sucesso {
+  color: #86efac;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+a {
+  color: #c4b5fd;
+}

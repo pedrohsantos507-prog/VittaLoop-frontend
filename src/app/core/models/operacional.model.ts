@@ -17,6 +17,13 @@ export interface RegistroProducao {
   alimentoId: number;
   quantidade: number;
   data: string; // formato 'AAAA-MM-DD'
+  saldo?: number;
+  precoUnitario?: number;
+  vendido?: number;
+  reservado?: number;
+  nomeAlimento?: string;
+  unidadeMedida?: string;
+  alimentoAtivo?: boolean;
 }
 
 export interface RegistroVenda {
@@ -25,6 +32,7 @@ export interface RegistroVenda {
   alimentoId: number;
   quantidade: number;
   valorTotal: number;
+  valorUnitario?: number;
   data: string;
 }
 

@@ -14,6 +14,14 @@ export class AlimentoService {
     return this.http.get<Alimento[]>(this.url);
   }
 
+  listarInativos(): Observable<Alimento[]> {
+    return this.http.get<Alimento[]>(this.url + '/inativos');
+  }
+
+  reativar(id: number): Observable<Alimento> {
+    return this.http.put<Alimento>(this.url + '/' + id + '/reativar', {});
+  }
+
   criar(alimento: Omit<Alimento, 'id'>): Observable<Alimento> {
     return this.http.post<Alimento>(this.url, alimento);
   }

@@ -2,17 +2,42 @@
   <h1>Funcionários</h1>
 
   <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
-    <label>
-      Nome
-      <input type="text" formControlName="nome" placeholder="Ex.: Maria Silva" />
-    </label>
-    @if (form.controls.nome.touched && form.controls.nome.invalid) {
-      <small class="erro">Informe o nome (mínimo 2 letras).</small>
+    @if (editandoId() === null) {
+      <div class="modo-cadastro">
+        <button
+          type="button"
+          [class.selecionado]="modo() === 'convite'"
+          (click)="modo.set('convite')"
+        >
+          Convidar novo funcionário
+        </button>
+        <button
+          type="button"
+          [class.selecionado]="modo() === 'vinculo'"
+          (click)="modo.set('vinculo')"
+        >
+          Vincular conta existente
+        </button>
+        <p>
+          {{
+            modo() === 'convite'
+              ? 'O convite fica disponível no site; não é enviado por e-mail automaticamente.'
+              : 'A conta precisa estar ativa e ter e-mail confirmado.'
+          }}
+        </p>
+      </div>
+    } @else {
+      <label>Nome da conta <input formControlName="nome" readonly /></label>
     }
 
     <label>
       E-mail
-      <input type="email" formControlName="email" placeholder="maria@exemplo.com" />
+      <input
+        type="email"
+        formControlName="email"
+        [readonly]="editandoId() !== null"
+        placeholder="maria@exemplo.com"
+      />
     </label>
     @if (form.controls.email.touched && form.controls.email.invalid) {
       <small class="erro">Informe um e-mail válido.</small>
@@ -26,14 +51,22 @@
       <small class="erro">Informe o cargo.</small>
     }
 
-    <label class="marcar">
-      <input type="checkbox" formControlName="ativo" />
-      Funcionário ativo
-    </label>
+    @if (editandoId() !== null || modo() === 'vinculo') {
+      <label class="marcar">
+        <input type="checkbox" formControlName="ativo" />
+        Funcionário ativo
+      </label>
+    }
 
     <div class="botoes">
-      <button type="submit">
-        {{ editandoId() === null ? 'Cadastrar' : 'Salvar alterações' }}
+      <button type="submit" [disabled]="salvando()">
+        {{
+          editandoId() !== null
+            ? 'Salvar alterações'
+            : modo() === 'convite'
+              ? 'Criar convite'
+              : 'Vincular funcionário'
+        }}
       </button>
       @if (editandoId() !== null) {
         <button type="button" class="secundario" (click)="cancelarEdicao()">Cancelar</button>
@@ -41,6 +74,12 @@
     </div>
   </form>
 
+  @if (sucesso()) {
+    <p class="sucesso" role="status">{{ sucesso() }}</p>
+  }
+  <p>
+    <a class="link-convites" routerLink="/operacional/convites">Acompanhar convites pendentes →</a>
+  </p>
   @if (erro()) {
     <p class="erro">{{ erro() }}</p>
   }

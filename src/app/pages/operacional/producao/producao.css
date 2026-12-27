@@ -145,3 +145,11 @@ td .perigo {
   border-color: #f2708966;
   color: #ff9aa8;
 }
+
+.saldo {
+  color: #86efac;
+  font-weight: 600;
+}
+.saldo-zero {
+  color: #a9a7c8;
+}

@@ -1,29 +1,31 @@
 <section class="pagina">
   <h1>Categorias</h1>
 
-  <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
-    <label>
-      Nome
-      <input type="text" formControlName="nome" placeholder="Ex.: Massas" />
-    </label>
-    @if (form.controls.nome.touched && form.controls.nome.invalid) {
-      <small class="erro">Informe o nome (mínimo 2 letras).</small>
-    }
-
-    <label>
-      Descrição
-      <input type="text" formControlName="descricao" placeholder="Opcional" />
-    </label>
-
-    <div class="botoes">
-      <button type="submit">
-        {{ editandoId() === null ? 'Cadastrar' : 'Salvar alterações' }}
-      </button>
-      @if (editandoId() !== null) {
-        <button type="button" class="secundario" (click)="cancelarEdicao()">Cancelar</button>
+  @if (gestor()) {
+    <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
+      <label>
+        Nome
+        <input type="text" formControlName="nome" placeholder="Ex.: Massas" />
+      </label>
+      @if (form.controls.nome.touched && form.controls.nome.invalid) {
+        <small class="erro">Informe o nome (mínimo 2 letras).</small>
       }
-    </div>
-  </form>
+
+      <label>
+        Descrição
+        <input type="text" formControlName="descricao" placeholder="Opcional" />
+      </label>
+
+      <div class="botoes">
+        <button type="submit">
+          {{ editandoId() === null ? 'Cadastrar' : 'Salvar alterações' }}
+        </button>
+        @if (editandoId() !== null) {
+          <button type="button" class="secundario" (click)="cancelarEdicao()">Cancelar</button>
+        }
+      </div>
+    </form>
+  }
 
   @if (erro()) {
     <p class="erro">{{ erro() }}</p>
@@ -64,8 +66,12 @@
               <td>{{ c.nome }}</td>
               <td>{{ c.descricao }}</td>
               <td>
-                <button type="button" (click)="editar(c)">Editar</button>
-                <button type="button" class="perigo" (click)="excluir(c)">Excluir</button>
+                @if (gestor()) {
+                  <button type="button" (click)="editar(c)">Editar</button>
+                  <button type="button" class="perigo" (click)="excluir(c)">Excluir</button>
+                } @else {
+                  <span>Somente leitura</span>
+                }
               </td>
             </tr>
           }

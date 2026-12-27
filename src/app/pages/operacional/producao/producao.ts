@@ -1,3 +1,5 @@
+import { mensagemApi } from '../../../core/api-erro';
+import { AuthService } from '../../../core/services/auth.service';
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Alimento, RegistroProducao } from '../../../core/models/operacional.model';
@@ -11,6 +13,8 @@ import { ProducaoService } from '../../../core/services/producao.service';
   styleUrl: './producao.css',
 })
 export class Producao implements OnInit {
+  private auth = inject(AuthService);
+  gestor = computed(() => this.auth.contextoAtivo()?.perfil === 'GESTOR');
   private fb = inject(FormBuilder);
   private producaoService = inject(ProducaoService);
   private alimentoService = inject(AlimentoService);
@@ -31,7 +35,7 @@ export class Producao implements OnInit {
 
   form = this.fb.nonNullable.group({
     alimentoId: [0, [Validators.min(1)]],
-    quantidade: [0, [Validators.required, Validators.min(0.01)]],
+    quantidade: [0, [Validators.required, Validators.min(0.001)]],
     data: [this.hoje(), [Validators.required]],
   });
 
@@ -99,7 +103,7 @@ export class Producao implements OnInit {
         this.cancelarEdicao();
         this.carregar();
       },
-      error: () => this.erro.set('Não foi possível salvar o registro.'),
+      error: (e) => this.erro.set(mensagemApi(e, 'Não foi possível salvar o registro.')),
     });
   }
 
@@ -123,7 +127,7 @@ export class Producao implements OnInit {
     }
     this.producaoService.excluir(registro.id).subscribe({
       next: () => this.carregar(),
-      error: () => this.erro.set('Não foi possível excluir o registro.'),
+      error: (e) => this.erro.set(mensagemApi(e, 'Não foi possível excluir o registro.')),
     });
   }
 }

@@ -17,7 +17,7 @@
 
     <label>
       Quantidade produzida
-      <input type="number" step="0.01" formControlName="quantidade" />
+      <input type="number" step="0.001" formControlName="quantidade" />
     </label>
     @if (form.controls.quantidade.touched && form.controls.quantidade.invalid) {
       <small class="erro">Informe uma quantidade maior que zero.</small>
@@ -69,20 +69,35 @@
       <table>
         <thead>
           <tr>
+            <th>Lote</th>
             <th>Data</th>
             <th>Alimento</th>
-            <th>Quantidade</th>
+            <th>Produzido</th>
+            <th>Saldo disponível</th>
             <th>Ações</th>
           </tr>
         </thead>
         <tbody>
           @for (r of filtrados(); track r.id) {
             <tr>
-              <td>{{ r.data.split('-').reverse().join('/') }}</td>              <td>{{ nomeAlimento(r.alimentoId) }}</td>
-              <td>{{ r.quantidade }} {{ unidadeAlimento(r.alimentoId) }}</td>
+              <td>#{{ r.id }}</td>
+              <td>{{ r.data.split('-').reverse().join('/') }}</td>
+              <td>{{ r.nomeAlimento ?? nomeAlimento(r.alimentoId) }}</td>
+              <td>{{ r.quantidade }} {{ r.unidadeMedida ?? unidadeAlimento(r.alimentoId) }}</td>
               <td>
-                <button type="button" (click)="editar(r)">Editar</button>
-                <button type="button" class="perigo" (click)="excluir(r)">Excluir</button>
+                <span [class.saldo-zero]="(r.saldo ?? 0) <= 0" class="saldo">{{
+                  r.saldo === undefined
+                    ? '—'
+                    : r.saldo + ' ' + (r.unidadeMedida ?? unidadeAlimento(r.alimentoId))
+                }}</span>
+              </td>
+              <td>
+                @if (gestor()) {
+                  <button type="button" (click)="editar(r)">Editar</button>
+                  <button type="button" class="perigo" (click)="excluir(r)">Excluir</button>
+                } @else {
+                  <span>Somente leitura</span>
+                }
               </td>
             </tr>
           }

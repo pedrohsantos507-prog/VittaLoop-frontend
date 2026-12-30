@@ -15,7 +15,7 @@ export class AuthService {
 
   private http = inject(HttpClient);
   token = signal<string | null>(null);
-  private readonly chave = 'reaproveita.sessao.v1';
+  private readonly chave = 'Vittaloop.sessao.v1';
   private expira: ReturnType<typeof setTimeout> | undefined;
   constructor() {
     try {
@@ -121,7 +121,7 @@ export class AuthService {
     }
 
     if (usuario.vinculos.length === 0) {
-      const tipo = sessionStorage.getItem('reaproveita.cadastro.' + usuario.email.toLowerCase());
+      const tipo = sessionStorage.getItem('Vittaloop.cadastro.' + usuario.email.toLowerCase());
       this.router.navigate([
         tipo === 'estabelecimento'
           ? '/organizacoes/cadastro-estabelecimento'

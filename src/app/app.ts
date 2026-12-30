@@ -11,7 +11,7 @@ import { filter, map } from 'rxjs';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('reaproveita-frontend');
+  protected readonly title = signal('Vittaloop-frontend');
 
   protected readonly auth = inject(AuthService);
   private readonly router = inject(Router);

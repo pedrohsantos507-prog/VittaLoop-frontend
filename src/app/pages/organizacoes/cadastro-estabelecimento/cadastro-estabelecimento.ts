@@ -36,7 +36,7 @@ export class CadastroEstabelecimento {
     this.http.post(this.api + '/organizacoes', this.dados).subscribe({
       next: () => {
         const email = this.auth.usuarioAtual()?.email;
-        if (email) sessionStorage.removeItem('reaproveita.cadastro.' + email.toLowerCase());
+        if (email) sessionStorage.removeItem('Vittaloop.cadastro.' + email.toLowerCase());
         this.router.navigate(['/status-organizacoes'], { queryParams: { enviado: '1' } });
       },
       error: this.falha,

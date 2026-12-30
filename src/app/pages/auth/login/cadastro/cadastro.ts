@@ -84,7 +84,7 @@ export class Cadastro {
       .subscribe({
         next: () => {
           try {
-            sessionStorage.setItem('reaproveita.cadastro.' + email, tipo);
+            sessionStorage.setItem('Vittaloop.cadastro.' + email, tipo);
           } catch {
             // O cadastro foi concluído mesmo sem o armazenamento local.
           }

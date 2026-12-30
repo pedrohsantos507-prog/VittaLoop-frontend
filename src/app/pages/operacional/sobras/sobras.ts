@@ -35,7 +35,7 @@ export class Sobras implements OnInit {
   editandoId = signal<number | null>(null);
 
   // Opções de destino da sobra (o texto escolhido é enviado para a API)
-  destinos = ['Doação', 'Consumo interno', 'Reaproveitamento'];
+  destinos = ['Doação', 'Consumo interno', 'Vittaloopmento'];
 
   // Data de hoje no formato AAAA-MM-DD, no horário do seu computador
   private hoje(): string {

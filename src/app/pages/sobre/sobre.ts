@@ -21,7 +21,7 @@ export class SobreComponent {
             'A plataforma ajuda o estabelecimento a entender o que foi produzido, vendido e o que sobrou. Esses dados permitem identificar excessos de produção e tomar decisões para reduzir perdas.',
         },
         {
-          titulo: 'Estimular o reaproveitamento e a doação',
+          titulo: 'Estimular o Vittaloopmento e a doação',
           descricao:
             'Sobras próprias para consumo podem ser avaliadas e ofertadas a instituições. Alimentos que não serão aproveitados podem ser registrados como descarte, mantendo um histórico.',
         },
